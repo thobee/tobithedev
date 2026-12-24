@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import usePageMeta from '../lib/usePageMeta';
-import { projects } from '../site';
-import { toolGroups } from '../tools';
+import useProjects from '../lib/useProjects';
+import { toolGroupsFor } from '../tools';
 
 const Tools = () => {
   usePageMeta(
     'Tools and tech stack | Tobi Oyewole, freelance full-stack developer',
     'The tools I build with, from React and Next.js to Node.js, MongoDB and PostgreSQL, what each one does for your project, and where I’ve used it.',
   );
-  const [picked, setPicked] = useState(null);
+  const { projects } = useProjects();
+  const toolGroups = toolGroupsFor(projects);
+  const [pickedSlug, setPicked] = useState(null);
+  const picked = projects.find((p) => p.slug === pickedSlug);
   const groups = toolGroups
     .map((group) => ({ ...group, tools: group.tools.filter((t) => !picked || t.projects.includes(picked)) }))
     .filter((group) => group.tools.length > 0);
@@ -29,7 +32,7 @@ const Tools = () => {
         <div className="tabs" role="group" aria-labelledby="tools-pick">
           <button type="button" aria-pressed={!picked} onClick={() => setPicked(null)}>All tools</button>
           {choices.map((p) => (
-            <button key={p.slug} type="button" aria-pressed={picked === p} onClick={() => setPicked(p)}>{p.title}</button>
+            <button key={p.slug} type="button" aria-pressed={picked === p} onClick={() => setPicked(p.slug)}>{p.title}</button>
           ))}
         </div>
         <p className="tools-result">

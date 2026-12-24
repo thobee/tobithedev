@@ -1,6 +1,3 @@
-import projects from '../content/projects.json';
-
-export { projects };
 export const SITE_URL = 'https://tobithedev.vercel.app';
 export const EMAIL = 'oyestobi@gmail.com';
 export const PHONE = '+234 810 287 7413';

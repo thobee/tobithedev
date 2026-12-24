@@ -1,0 +1,10 @@
+{
+  "name": "tobithedev",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": { "SITE_HOST": "tobithedev.vercel.app" },
+  "d1_databases": [{ "binding": "DB", "database_name": "tobithedev", "database_id": "10f4db3f-31d8-47d8-814d-811d331c54d5" }],
+  "kv_namespaces": [{ "binding": "PICTURES", "id": "cc8206da775e4d8e806bfb8c83ae9161" }],
+  "observability": { "enabled": true }
+}

@@ -1,8 +1,9 @@
 import { ProjectList, ProjectStack } from '../components/ProjectPanel';
 import usePageMeta from '../lib/usePageMeta';
-import { projects } from '../site';
+import useProjects from '../lib/useProjects';
 
 const Projects = () => {
+  const { projects } = useProjects();
   usePageMeta(
     'Work by Tobi Oyewole, freelance full-stack developer | tobithedev',
     `The problem, the build and the result behind ${projects.slice(0, 4).map((p) => p.title).join(', ')} and more.`,

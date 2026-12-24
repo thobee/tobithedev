@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import WhatsAppLink from '../components/WhatsAppLink';
 import { inkFor } from '../lib/ink';
 import usePageMeta from '../lib/usePageMeta';
-import { projects } from '../site';
+import useProjects from '../lib/useProjects';
 import NotFound from './NotFound';
 
 const paragraphs = (text) => text.split(/\n{2,}/).filter(Boolean).map((p) => <p key={p}>{p}</p>);
@@ -14,7 +14,7 @@ const Part = ({ title, children }) => (
   </section>
 );
 
-const Case = ({ project }) => {
+const Case = ({ project, projects }) => {
   usePageMeta(`${project.title}: ${project.tagline} | tobithedev`, project.problem.slice(0, 155) || project.tagline);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
@@ -67,8 +67,10 @@ const Case = ({ project }) => {
 
 const Project = () => {
   const { slug } = useParams();
+  const { projects, settled } = useProjects();
   const project = projects.find((p) => p.slug === slug);
-  return project ? <Case key={slug} project={project} /> : <NotFound />;
+  if (project) return <Case key={slug} project={project} projects={projects} />;
+  return settled ? <NotFound /> : <div className="page-top" style={{ minHeight: '100vh' }} />; // It may be a new one, still on its way.
 };
 
 export default Project;

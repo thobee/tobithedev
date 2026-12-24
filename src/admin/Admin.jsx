@@ -11,17 +11,16 @@ import { stoneTheme } from '@astryxdesign/theme-stone/built';
 import { useCallback, useEffect, useState } from 'react';
 import { emptyProject } from '../../shared/projects';
 import usePageMeta from '../lib/usePageMeta';
+import { MIN_PASSWORD, newSalt, passwordKey } from './password';
 import ProjectForm from './ProjectForm';
-
-const MAX_UPLOAD = 4_000_000; // Vercel refuses requests above 4.5 MB.
 
 async function api(path, method = 'GET', body) {
   let response;
   try {
     response = await fetch(`/api/admin/${path}`, {
       method,
-      headers: body && { 'content-type': 'application/json' },
-      body: body && JSON.stringify(body),
+      headers: body && { 'content-type': body instanceof Blob ? body.type : 'application/json' },
+      body: body instanceof Blob ? body : body && JSON.stringify(body),
     });
   } catch {
     throw new Error('Could not reach the site. Check your internet and try again.');
@@ -31,17 +30,28 @@ async function api(path, method = 'GET', body) {
   return data;
 }
 
-const SignIn = ({ configured, onSignedIn }) => {
+/** Signs in, or sets the password when opened from a one-time setup link (/admin#setup=code). */
+const SignIn = ({ salt, onSignedIn }) => {
+  const [code, setCode] = useState(() => window.location.hash.match(/^#setup=([\w-]+)$/)?.[1]);
   const [password, setPassword] = useState('');
+  const [repeat, setRepeat] = useState('');
   const [problem, setProblem] = useState('');
   const [busy, setBusy] = useState(false);
 
   const submit = async (event) => {
     event.preventDefault();
+    if (code && password.length < MIN_PASSWORD) return setProblem(`Use ${MIN_PASSWORD} characters or more.`);
+    if (code && password !== repeat) return setProblem('The two passwords are not the same.');
     setBusy(true);
     setProblem('');
     try {
-      await api('session', 'POST', { password });
+      const useSalt = code ? newSalt() : salt;
+      const key = await passwordKey(password, useSalt);
+      await api(code ? 'password' : 'session', 'POST', code ? { code, key, salt: useSalt } : { key });
+      if (code) {
+        window.history.replaceState(null, '', '/admin');
+        setCode(undefined);
+      }
       onSignedIn();
     } catch (error) {
       setProblem(error.message);
@@ -49,34 +59,34 @@ const SignIn = ({ configured, onSignedIn }) => {
     }
   };
 
-  if (!configured) {
-    return (
-      <Banner
-        status="warning"
-        title="The admin page needs two settings first"
-        description="Add ADMIN_PASSWORD (12 characters or more) and GITHUB_TOKEN in Vercel, then redeploy. The README has the steps."
-      />
-    );
+  if (!code && !salt) {
+    return <Banner status="info" title="Your password isn’t set yet" description="Open your setup link to choose one." />;
   }
+  const status = problem ? { type: 'error', message: problem } : undefined;
   return (
     <form className="admin-signin" onSubmit={submit}>
-      <h1>Sign in to add projects</h1>
+      <h1>{code ? 'Choose your password' : 'Sign in to add projects'}</h1>
+      <input type="text" name="username" autoComplete="username" value="tobithedev" readOnly hidden />
       <TextInput
         type="password"
         label="Password"
-        autoComplete="current-password"
+        description={code ? `${MIN_PASSWORD} characters or more, and not one you use anywhere else.` : undefined}
+        autoComplete={code ? 'new-password' : 'current-password'}
         value={password}
         onChange={setPassword}
-        status={problem ? { type: 'error', message: problem } : undefined}
+        status={code ? undefined : status}
         width="100%"
       />
-      <Button type="submit" variant="primary" size="lg" label="Sign in" isLoading={busy} />
+      {code && (
+        <TextInput type="password" label="Type it again" autoComplete="new-password" value={repeat} onChange={setRepeat} status={status} width="100%" />
+      )}
+      <Button type="submit" variant="primary" size="lg" label={code ? 'Save password' : 'Sign in'} isLoading={busy} />
     </form>
   );
 };
 
 const Manager = ({ onSignedOut }) => {
-  const [saved, setSaved] = useState(null); // what GitHub holds: { projects, version }
+  const [saved, setSaved] = useState(null); // what the back end holds: { projects, version }
   const [projects, setProjects] = useState([]);
   const [pictures, setPictures] = useState({}); // pictures added in this visit, by path
   const [editing, setEditing] = useState(null);
@@ -94,23 +104,18 @@ const Manager = ({ onSignedOut }) => {
 
   const publish = async (next, message) => {
     const used = new Set(next.flatMap((p) => [p.cover, ...p.gallery]));
-    const images = Object.values(pictures)
-      .filter((p) => !p.uploaded && used.has(p.path))
-      .map(({ path, data }) => ({ path, data }));
-    if (images.reduce((total, i) => total + i.data.length, 0) > MAX_UPLOAD) {
-      setProblem('That’s too many pictures at once. Publish with a few, then edit the project to add the rest.');
-      return false;
-    }
+    const uploads = Object.values(pictures).filter((p) => !p.uploaded && used.has(p.path));
     setBusy(true);
     setProblem('');
     setDone('');
     try {
-      const data = await api('projects', 'PUT', { projects: next, images, version: saved.version });
+      for (const { path, blob } of uploads) {
+        await api(`pictures?path=${encodeURIComponent(path)}`, 'PUT', blob);
+        setPictures((all) => ({ ...all, [path]: { ...all[path], uploaded: true } }));
+      }
+      const data = await api('projects', 'PUT', { projects: next, version: saved.version });
       setSaved(data);
       setProjects(data.projects);
-      setPictures((all) => Object.fromEntries(
-        Object.entries(all).map(([path, p]) => [path, images.some((i) => i.path === path) ? { ...p, uploaded: true } : p]),
-      ));
       setDone(message);
       window.scrollTo(0, 0);
       return true;
@@ -125,7 +130,7 @@ const Manager = ({ onSignedOut }) => {
   const save = async (project) => {
     const exists = saved.projects.some((p) => p.slug === project.slug);
     const next = exists ? projects.map((p) => (p.slug === project.slug ? project : p)) : [project, ...projects];
-    if (await publish(next, `${project.title} is published. It shows on your site in about a minute.`)) setEditing(null);
+    if (await publish(next, `${project.title} is published. It’s on your site now.`)) setEditing(null);
   };
 
   const move = (index, by) => {
@@ -136,7 +141,7 @@ const Manager = ({ onSignedOut }) => {
 
   const remove = async () => {
     const { slug, title } = removing;
-    await publish(projects.filter((p) => p.slug !== slug), `${title} is removed. It leaves your site in about a minute.`);
+    await publish(projects.filter((p) => p.slug !== slug), `${title} is removed from your site.`);
     setRemoving(null);
   };
 
@@ -184,7 +189,7 @@ const Manager = ({ onSignedOut }) => {
           endContent={(
             <>
               <Button size="sm" variant="ghost" label="Undo" isDisabled={busy} onClick={() => setProjects(saved.projects)} />
-              <Button size="sm" variant="primary" label="Publish order" isLoading={busy} onClick={() => publish(projects, 'The new order is published. It shows in about a minute.')} />
+              <Button size="sm" variant="primary" label="Publish order" isLoading={busy} onClick={() => publish(projects, 'The new order is published.')} />
             </>
           )}
         />
@@ -206,7 +211,6 @@ const Manager = ({ onSignedOut }) => {
           </li>
         ))}
       </ul>
-      <p className="admin-note">Your site’s code on GitHub is public, so don’t publish anything a client wants kept private.</p>
       <div className="admin-actions">
         <Button variant="ghost" label="Sign out" onClick={signOut} />
       </div>
@@ -214,7 +218,7 @@ const Manager = ({ onSignedOut }) => {
         isOpen={Boolean(removing)}
         onOpenChange={(open) => !open && setRemoving(null)}
         title={`Remove ${removing?.title ?? 'project'}?`}
-        description="It will come off your site. Older versions stay in your GitHub history."
+        description="It will come off your site straight away."
         actionLabel="Remove project"
         isActionLoading={busy}
         onAction={remove}
@@ -237,7 +241,7 @@ const Admin = () => {
         {problem && <Banner status="error" title={problem} />}
         {session && (session.signedIn
           ? <Manager onSignedOut={check} />
-          : <SignIn configured={session.configured} onSignedIn={check} />)}
+          : <SignIn salt={session.salt} onSignedIn={check} />)}
       </main>
     </Theme>
   );

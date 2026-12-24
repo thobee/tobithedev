@@ -1,12 +1,6 @@
 const MAX_SIDE = 1600;
 
 const toBlob = (canvas, type) => new Promise((resolve) => canvas.toBlob(resolve, type, 0.82));
-const toBase64 = (blob) => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onload = () => resolve(reader.result.split(',')[1]);
-  reader.onerror = () => reject(reader.error);
-  reader.readAsDataURL(blob);
-});
 
 /** Shrinks a picture in the browser, so a big phone screenshot still uploads fast and loads fast. */
 export async function preparePicture(file, name) {
@@ -35,7 +29,7 @@ export async function preparePicture(file, name) {
   const id = crypto.randomUUID().slice(0, 8);
   return {
     path: `/projects/${name || 'project'}-${id}.${extension}`,
-    data: await toBase64(blob),
+    blob,
     preview: URL.createObjectURL(blob),
   };
 }

@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import tobi from '../assets/tobi.webp';
-import { projects, whatsapp } from '../site';
+import useProjects from '../lib/useProjects';
+import { whatsapp } from '../site';
 import ProjectTicker from './ProjectTicker';
 
 const columns = [0, 1, 2, 3];
@@ -9,6 +10,7 @@ const rows = [0, 1, 2];
 
 /** One colour, a drawn grid, and Tobi standing in front of his name. Each part arrives once, in order. */
 const Hero = () => {
+  const { projects } = useProjects();
   const latest = projects.find((p) => p.featured) ?? projects[0];
   return (
     <>

@@ -6,19 +6,27 @@ Built with React, Vite and plain CSS. Line drawings by [Hairline](https://github
 
 ## Add a project
 
-Open `/admin` on the site, sign in, fill in the form and press **Publish project**. The page saves one commit to this repository and Vercel rebuilds the site, usually in about a minute.
+Open `/admin` on the site, sign in, fill in the form and press **Publish project**. It shows on the site straight away.
 
-This repository is public, so everything you publish can be read here too, including older versions.
+### How it works
 
-### First-time setup
+The site is on Vercel. Its back end is a Cloudflare Worker (`worker/`), with projects in a D1 database and pictures in KV storage, both on the free plan. `vercel.json` passes `/api/*`, `/sitemap.xml` and uploaded pictures to it. If Cloudflare cannot be reached, the site shows the copy in `content/projects.json`.
 
-1. On GitHub, open **Settings > Developer settings > Personal access tokens > Fine-grained tokens** and create a token. Give it access to **only this repository**, with **Contents: Read and write**.
-2. In Vercel, open the project's **Settings > Environment Variables** and add:
-   - `ADMIN_PASSWORD`: a password of 12 characters or more, used nowhere else
-   - `GITHUB_TOKEN`: the token from step 1
-3. Redeploy. When the token expires, make a new one and replace the value.
+To deploy the back end after changing `worker/`, `shared/` or `content/`:
 
-Changing either value signs every browser out.
+```bash
+npx wrangler deploy
+```
+
+### Forgot the password
+
+Make a random code, save its SHA-256 hash as a one-time setup link, then open `/admin#setup=THE_CODE` to choose a new password. The link stops working after a day.
+
+```bash
+CODE=$(openssl rand -hex 24); HASH=$(printf %s "$CODE" | openssl dgst -sha256 -r | cut -d' ' -f1)
+npx wrangler d1 execute tobithedev --remote --command "INSERT OR REPLACE INTO settings VALUES ('setup', json_object('hash', '$HASH', 'expires', unixepoch() + 86400))"
+echo "https://tobithedev.vercel.app/admin#setup=$CODE"
+```
 
 ## Run it
 
@@ -28,13 +36,15 @@ cp .env.example .env.local
 npm run dev
 ```
 
+The back end runs too, with an empty database each time. Set a local password at `/admin#setup=local`.
+
 `npm test` checks sign-in, publishing and the content rules. `npm run lint` and `npm run build` check the rest.
 
 ## Where things are
 
-- `content/projects.json`: every project, written by the admin page
+- `content/projects.json`: the starting projects, and the copy shown if the back end is down
 - `public/projects/`: project pictures
 - `src/pages`, `src/components`: the public site
 - `src/admin`: the admin page, loaded only at `/admin`
-- `api/admin`, `server`: sign-in and publishing, run by Vercel
+- `worker`: sign-in, publishing and pictures, run by Cloudflare. Settings are in `wrangler.jsonc`
 - `shared/projects.js`: the rules for a project, used by both sides

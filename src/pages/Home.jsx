@@ -11,7 +11,7 @@ import Services from '../components/Services';
 import SketchToScreen from '../components/SketchToScreen';
 import revealOnView from '../lib/revealOnView';
 import usePageMeta from '../lib/usePageMeta';
-import { projects } from '../site';
+import useProjects from '../lib/useProjects';
 import { everydayTools } from '../tools';
 
 const years = [
@@ -22,6 +22,7 @@ const years = [
 ];
 
 const Home = () => {
+  const { projects } = useProjects();
   usePageMeta(
     'Tobi Oyewole, freelance full-stack developer in Abuja | tobithedev',
     'Freelance full-stack developer in Abuja, Nigeria. I build web apps with payments, logins and an admin you can run yourself. See OyaCode, HealthSeeker, VMC and more.',

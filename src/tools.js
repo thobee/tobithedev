@@ -7,7 +7,6 @@ import {
   SiNodedotjs, SiPostgresql, SiPostman, SiPython, SiReact, SiRedux, SiTailwindcss,
   SiTelegram, SiTypescript, SiVercel, SiVite,
 } from 'react-icons/si';
-import { projects } from './site';
 
 // Names match the "Made with" names on projects, which is how the page finds where each tool was used.
 const groups = [
@@ -58,12 +57,12 @@ const groups = [
   },
 ];
 
-const usedIn = (name) => projects.filter((p) => p.stack.some((s) => s.toLowerCase() === name.toLowerCase()));
+const usedIn = (name, projects) => projects.filter((p) => p.stack.some((s) => s.toLowerCase() === name.toLowerCase()));
 
-export const toolGroups = groups.map((group) => ({
+export const toolGroupsFor = (projects) => groups.map((group) => ({
   ...group,
-  tools: group.tools.map(([name, Icon, color]) => ({ name, Icon, color, projects: usedIn(name) })),
+  tools: group.tools.map(([name, Icon, color]) => ({ name, Icon, color, projects: usedIn(name, projects) })),
 }));
 
 const everyday = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB', 'PostgreSQL', 'Firebase', 'Figma', 'Docker'];
-export const everydayTools = everyday.map((name) => toolGroups.flatMap((g) => g.tools).find((t) => t.name === name));
+export const everydayTools = everyday.map((name) => toolGroupsFor([]).flatMap((g) => g.tools).find((t) => t.name === name));
