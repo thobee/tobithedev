@@ -1,6 +1,6 @@
 import { Drawer, Phone, Relay, Vault } from '@lucasmarkes/hairline/react';
 import { Link } from 'react-router-dom';
-import portrait from '../assets/portrait.webp';
+import GlassPortrait from '../components/GlassPortrait';
 import { ProjectPanel, ProjectRow } from '../components/ProjectPanel';
 import WhatsAppLink from '../components/WhatsAppLink';
 import usePageMeta from '../lib/usePageMeta';
@@ -46,21 +46,27 @@ const Home = () => {
 
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero-text">
-          <h1>I build the app your business runs on</h1>
-          <p className="lead">
-            I’m Tobi, a freelance full-stack developer in Abuja. I handle the payments,
-            the logins, the admin and the pages your customers see.
-          </p>
-          <div className="actions">
-            <WhatsAppLink>Message me on WhatsApp</WhatsAppLink>
-            <Link className="button button-quiet" to="/#work">See the work</Link>
+      <section className="wrap hero">
+        <div className="frame hero-main">
+          <div className="hero-text">
+            <p className="available">Available for freelance work</p>
+            <h1>I build the app your business runs on</h1>
+            <p className="lead">
+              I’m Tobi, a freelance full-stack developer in Abuja. I handle the payments,
+              the logins, the admin and the pages your customers see.
+            </p>
+            <div className="actions">
+              <WhatsAppLink>Message me on WhatsApp</WhatsAppLink>
+              <Link className="button button-quiet" to="/#work">See the work</Link>
+            </div>
           </div>
+          <GlassPortrait />
         </div>
-        <div className="hero-portrait">
-          <img src={portrait} alt="Illustrated portrait of Tobi in a tan cap" width="711" height="804" fetchPriority="high" />
-        </div>
+        <ul className="frame hero-names" aria-label="Products I’ve built">
+          {projects.slice(0, 6).map((p) => (
+            <li key={p.slug}><Link to={`/projects/${p.slug}`}>{p.title}</Link></li>
+          ))}
+        </ul>
       </section>
 
       <section id="work" className="wrap section">
