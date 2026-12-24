@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Project from './pages/Project';
 import Projects from './pages/Projects';
+import Tools from './pages/Tools';
 
 const Admin = lazy(() => import('./admin/Admin'));
 
@@ -40,7 +41,8 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<Project />} />
-          <Route path="/skills" element={<Navigate to="/#services" replace />} />
+          <Route path="/tools" element={<Tools />} />
+          <Route path="/skills" element={<Navigate to="/tools" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/admin" element={<Admin />} />

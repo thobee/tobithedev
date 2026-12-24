@@ -45,9 +45,11 @@
     "stack": [
       "React",
       "TypeScript",
+      "Vite",
       "Node.js",
       "Express",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Playwright"
     ]
   },
   {

@@ -11,8 +11,9 @@ const Header = () => (
       </Link>
       <nav aria-label="Main">
         <Link to="/projects">Work</Link>
+        <Link to="/tools">Tools</Link>
         <Link to="/#story">Story</Link>
-        <WhatsAppLink className="button button-small">WhatsApp</WhatsAppLink>
+        <WhatsAppLink className="button button-small"><span>WhatsApp</span></WhatsAppLink>
       </nav>
     </div>
   </header>

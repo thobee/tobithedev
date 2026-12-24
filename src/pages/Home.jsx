@@ -7,6 +7,7 @@ import Services from '../components/Services';
 import WhatsAppLink from '../components/WhatsAppLink';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
+import { everydayTools } from '../tools';
 
 const reasons = [
   ['It looks old', 'People judge the business by the site. A modern look earns trust and keeps them reading.'],
@@ -102,6 +103,18 @@ const Home = () => {
         <div className="frame block">
           <h2>What can I do for you?</h2>
           <Services />
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="frame block">
+          <h2>The tools I build with</h2>
+          <ul className="tool-row">
+            {everydayTools.map((tool) => (
+              <li key={tool.name}><tool.Icon size={24} color={tool.color} aria-hidden />{tool.name}</li>
+            ))}
+          </ul>
+          <div className="actions"><Link className="button button-quiet" to="/tools">See all my tools</Link></div>
         </div>
       </section>
 

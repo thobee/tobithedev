@@ -75,7 +75,11 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .header nav a:not(.button):hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; }
 .brand img { width: 34px; }
-@media (max-width: 34rem) { .brand { font-size: 0; gap: 0; } }
+@media (max-width: 34rem) {
+  .brand { font-size: 0; gap: 0; }
+  .header .button { width: 2.75rem; padding: 0; }
+  .header .button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 /* A hairline box with a drawn mark on each corner */
 .frame {
@@ -205,6 +209,23 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .offer { grid-template-columns: minmax(0, 1fr); }
   .offer-list { border-left: 0; border-top: 1px solid var(--line); }
   .offer-figure { max-width: 12rem; min-height: 0; }
+}
+
+/* Tools */
+.tool-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 52rem; margin-inline: auto; }
+.tool-row li { display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 1.125rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 550; }
+.tools-top h1 { max-width: 12ch; margin-inline: auto; text-align: center; }
+.tools-top .lead { max-width: 36rem; margin: 1.5rem auto 0; text-align: center; }
+.tool-group { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: -1px; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 3.5vw, 3rem); }
+.tool-group h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.1; }
+.tool-group h2 + p { margin-top: 0.75rem; color: var(--ink-soft); }
+.tool-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2rem; align-content: start; }
+.tool-group li { display: flex; gap: 1rem; min-height: 5.75rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.tool-group li svg { flex: none; }
+.tool-group li p { margin-top: 0.125rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
+@media (max-width: 52rem) {
+  .tool-group { grid-template-columns: minmax(0, 1fr); }
+  .tool-group li { min-height: 0; }
 }
 
 /* Reasons to redo a site */

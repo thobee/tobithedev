@@ -11,7 +11,7 @@ function sitemap() {
     name: 'sitemap',
     generateBundle() {
       const projects = JSON.parse(readFileSync(new URL('./content/projects.json', import.meta.url)))
-      const paths = ['/', '/projects', ...projects.map((p) => `/projects/${p.slug}`)]
+      const paths = ['/', '/projects', '/tools', ...projects.map((p) => `/projects/${p.slug}`)]
       const urls = paths.map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')
       this.emitFile({
         type: 'asset',

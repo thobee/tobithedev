@@ -7,6 +7,7 @@ const Footer = () => (
     <div className="wrap">
       <ul>
         <li><Link to="/projects">Work</Link></li>
+        <li><Link to="/tools">Tools</Link></li>
         {social.map(({ label, href }) => (
           <li key={label}><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
         ))}
