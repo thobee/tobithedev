@@ -2,12 +2,10 @@ import { Link } from 'react-router-dom';
 import portrait from '../assets/portrait.webp';
 import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
 import Checklist from '../components/Checklist';
-import GlassPortrait from '../components/GlassPortrait';
+import Hero from '../components/Hero';
 import { ProjectList, ProjectStack } from '../components/ProjectPanel';
 import Process from '../components/Process';
-import ProjectTicker from '../components/ProjectTicker';
 import Services from '../components/Services';
-import WhatsAppLink from '../components/WhatsAppLink';
 import revealOnView from '../lib/revealOnView';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
@@ -30,27 +28,7 @@ const Home = () => {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-back" aria-hidden><i /><i /><i /></div>
-        <div className="wrap hero-main">
-          <p className="available">Available for freelance work</p>
-          <h1><span>I build the app</span> <span>your business runs on</span></h1>
-          <div className="hero-portrait">
-            <img className="peek" src="/projects/oyacode-phone.webp" alt="" width="780" height="1688" />
-            <img className="peek" src="/projects/healthseeker-phone.webp" alt="" width="780" height="1688" />
-            <GlassPortrait />
-          </div>
-          <p className="lead">
-            I’m Tobi, a freelance full-stack developer in Abuja. I handle the payments,
-            the logins, the admin and the pages your customers see.
-          </p>
-          <div className="actions">
-            <WhatsAppLink>Message me on WhatsApp</WhatsAppLink>
-            <Link className="button button-quiet" to="/#work">See the work</Link>
-          </div>
-        </div>
-        <ProjectTicker projects={projects} />
-      </section>
+      <Hero />
 
       <section id="work" className="wrap band">
         <div className="band-head">
