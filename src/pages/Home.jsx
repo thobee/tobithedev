@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
-import portrait from '../assets/portrait.webp';
+import healthseeker from '../assets/icons/healthseeker.webp';
+import oyacode from '../assets/icons/oyacode.webp';
+import tobi from '../assets/tobi.webp';
 import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
 import Checklist from '../components/Checklist';
 import Hero from '../components/Hero';
 import { ProjectList, ProjectStack } from '../components/ProjectPanel';
 import Process from '../components/Process';
 import Services from '../components/Services';
+import SketchToScreen from '../components/SketchToScreen';
 import revealOnView from '../lib/revealOnView';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
@@ -42,7 +45,7 @@ const Home = () => {
       <section id="how" className="wrap band">
         <div className="band-head">
           <h2>Blurry idea in, working product out</h2>
-          <p>An example of how it goes, using OyaCode, my own product.</p>
+          <p>An example job: a clothes seller who is tired of answering DMs.</p>
         </div>
         <Process />
       </section>
@@ -59,23 +62,22 @@ const Home = () => {
         <div className="story-top">
           <div>
             <h2>One person, from first sketch to live site</h2>
-            <p>
-              I design as well as code, so nothing gets lost between the two. OyaCode is built to hold
-              people’s money, so every kobo has a record. HealthSeeker is built to hold medical
-              history, so each person sees only what their role allows. That’s the care I bring to
-              client work.
-            </p>
+            <p>I design as well as code, so nothing gets lost between the two, and you deal with me the whole way.</p>
+            <ul className="care">
+              <li><img src={oyacode} alt="" width="56" height="56" /><p><strong>OyaCode is built to hold people’s money</strong>so every kobo has a record.</p></li>
+              <li><img src={healthseeker} alt="" width="56" height="56" /><p><strong>HealthSeeker is built to hold medical history</strong>so each person sees only what their role allows.</p></li>
+            </ul>
             <p>Away from the keyboard, it’s movies, anime and music.</p>
             <a className="button button-quiet" href={resume} download>Download my résumé</a>
           </div>
           <div className="photos">
-            <figure>
-              <img className="photo-me" src={portrait} alt="Illustrated portrait of Tobi" width="711" height="804" loading="lazy" />
+            <figure className="photo-me">
+              <img src={tobi} alt="Illustrated portrait of Tobi" width="1422" height="1608" loading="lazy" />
               <figcaption>Me, in Abuja</figcaption>
             </figure>
-            <figure>
-              <img src="/projects/oyacode-phone.webp" alt="OyaCode wallet on a phone" width="780" height="1688" loading="lazy" />
-              <figcaption>OyaCode, 2026</figcaption>
+            <figure className="photo-work">
+              <SketchToScreen />
+              <figcaption>OyaCode, sketch to screen</figcaption>
             </figure>
           </div>
         </div>

@@ -7,7 +7,7 @@ const keys = {
   template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 };
-const needs = ['Web app', 'Business website', 'Redesign', 'Payments', 'Admin dashboard', 'Not sure yet'];
+const needs = ['Web app', 'Business website', 'Online shop', 'Crypto website', 'Payments', 'Admin dashboard', 'Redesign', 'Not sure yet'];
 const empty = { name: '', email: '', need: '', message: '' };
 
 const Contact = () => {

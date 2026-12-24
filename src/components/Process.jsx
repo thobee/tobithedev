@@ -1,46 +1,71 @@
-import { Check } from 'lucide-react';
+import { Bell, Check, Lock, Shirt, ShoppingBag, Watch } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 const steps = [
-  ['You tell me the idea', 'Rough is fine. A WhatsApp message is enough to start.'],
-  ['I send a scope and a price', 'In writing, so we both know what’s included before any work starts.'],
-  ['You watch it take shape', 'You get a private link to open on your phone, and a message from me as each part is ready.'],
-  ['We go live', 'On your own domain, with a walk-through of how to run it.'],
+  ['You tell me the idea', 'Rough is fine. A WhatsApp message is enough to start.', 'Idea'],
+  ['I send a scope and a price', 'In writing, so we both know what’s included before any work starts.', 'Price'],
+  ['You watch it take shape', 'You get a private link to open on your phone, and a message from me as each part is ready.', 'Build'],
+  ['We go live', 'On your own domain, with a walk-through of how to run it.', 'Live'],
 ];
 
-/** What the client has in hand at each step, in front of a product that gets clearer. */
+const goods = [
+  { name: 'Linen shirt', price: '₦14,000', Icon: Shirt, color: '#f6c3a5' },
+  { name: 'Tote bag', price: '₦6,500', Icon: ShoppingBag, color: '#ffd23f' },
+  { name: 'Wrist watch', price: '₦22,000', Icon: Watch, color: '#cdebc5' },
+  { name: 'Plain tee', price: '₦8,000', Icon: Shirt, color: '#e6d3f5' },
+];
+
+const Shop = () => (
+  <div className="shop">
+    <strong>New this week</strong>
+    <ul>
+      {goods.map((item) => (
+        <li key={item.name}><span style={{ background: item.color }}><item.Icon strokeWidth={1.5} /></span>{item.name}<b>{item.price}</b></li>
+      ))}
+    </ul>
+  </div>
+);
+
+/** One example job, a clothes seller, told through what they have in hand at each step. */
 const scenes = [
-  <div key="idea" className="chat">
-    <p>Good evening Tobi. I want people to buy a number and get their code on the site.</p>
-    <p>They should pay by transfer.</p>
-    <p className="mine">Got it. Do they need an account, or can they just buy?</p>
+  <div key="idea" className="chat talk">
+    <p>Good evening Tobi. I sell clothes on Instagram and I answer “how much?” all day.</p>
+    <p>I want people to see the price, pay, and I just deliver.</p>
+    <span className="typing"><i /><i /><i /></span>
+    <p className="mine">Got it. A shop page, bank transfer, and an alert on your phone for each order.</p>
+    <p>That’s exactly it. How do we start?</p>
   </div>,
   <div key="scope" className="sheet">
-    <strong>Scope</strong>
+    <strong>Your online shop</strong>
     <ul>
-      {['Sign-up and wallet', 'Pay by bank transfer', 'Buy a number, see the code', 'Admin for orders and refunds'].map((line) => (
-        <li key={line}><Check size={18} strokeWidth={3} />{line}</li>
+      {['Shop page with sizes and prices', 'Pay by bank transfer', 'Alert on your phone for each order', 'Admin to add new clothes'].map((line, i) => (
+        <li key={line} style={{ '--i': i }}><Check size={18} strokeWidth={3} />{line}</li>
       ))}
     </ul>
     <p>Price and dates agreed in writing</p>
   </div>,
   <div key="preview" className="preview">
-    <img src="/projects/oyacode-phone.webp" alt="" width="780" height="1688" loading="lazy" />
+    <div className="handset"><Shop /></div>
     <div className="chat">
-      <p className="mine">The wallet is ready. Open your link.</p>
-      <p>Just paid in and it showed. Nice!</p>
+      <p className="mine">Your shop page is ready. Open your link.</p>
+      <p>I just placed a test order. It works!</p>
     </div>
   </div>,
-  <p key="live" className="live">Live on your domain</p>,
+  <div key="live" className="browser">
+    <p className="address"><Lock size={14} strokeWidth={2.5} />yourshop.com</p>
+    <Shop />
+    <p className="ping"><Bell size={20} /><span><b>New order</b>Linen shirt, size M</span></p>
+    <p className="ping"><Check size={20} strokeWidth={3} /><span><b>₦14,000 received</b>Paid by bank transfer</span></p>
+  </div>,
 ];
 
-/** As the visitor scrolls the steps, the picture beside them comes into focus. */
+/** As the visitor scrolls the steps, the stage beside them changes colour and plays the next scene. */
 const Process = () => {
   const [step, setStep] = useState(0);
   const list = useRef(null);
   useEffect(() => {
     const items = [...list.current.children];
-    // On phones the picture covers the top of the screen, so the active step sits lower
+    // On phones the stage covers the top of the screen, so the active step sits lower
     const line = window.matchMedia('(max-width: 52rem)').matches ? 70 : 55;
     const watcher = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && setStep(items.indexOf(entry.target))),
@@ -52,9 +77,13 @@ const Process = () => {
 
   return (
     <div className="process">
-      <div className="focus" style={{ '--left': 3 - step }} aria-hidden>
-        <img className="focus-shot" src="/projects/oyacode-home.webp" alt="" width="1600" height="1000" loading="lazy" />
-        {scenes.map((scene, i) => <div key={steps[i][0]} className={i === step ? 'scene on' : 'scene'}>{scene}</div>)}
+      <div className={`play play-${step}`} aria-hidden>
+        {scenes.map((scene, i) => (
+          <div key={steps[i][0]} className={i === step ? 'scene on' : 'scene'}>
+            <span className="play-word">{steps[i][2]}</span>
+            {scene}
+          </div>
+        ))}
       </div>
       <ol ref={list}>
         {steps.map(([title, text], i) => (
