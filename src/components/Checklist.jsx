@@ -2,44 +2,49 @@ import { Check } from 'lucide-react';
 import { useState } from 'react';
 import WhatsAppLink from './WhatsAppLink';
 
-const problems = [
-  'It looks old',
-  'It’s hard to use',
-  'It gets visits but no messages',
-  'It breaks on phones',
-  'It’s slow',
-  'I can’t update it myself',
-  'It doesn’t show what we do now',
-  'I don’t have a website yet',
+const groups = [
+  ['What’s not working', 'Problems', ['It looks old', 'It’s hard to use on a phone', 'It’s slow', 'People visit but don’t message', 'I can’t update it myself', 'I don’t have a website yet']],
+  ['What you want it to do', 'I want', ['Take payments online', 'Take bookings or orders', 'Let customers log in', 'Show up on Google', 'Give me an admin page', 'Explain what we do']],
+  ['When you need it', 'When', ['As soon as possible', 'In the next few months', 'I’m only asking for now']],
 ];
 
-/** Visitors tick what applies, and the WhatsApp message writes itself. */
+/** Visitors tick what applies and watch the WhatsApp message write itself. */
 const Checklist = () => {
   const [ticked, setTicked] = useState([]);
-  const toggle = (item) => setTicked((all) => (all.includes(item) ? all.filter((i) => i !== item) : [...all, item]));
-  const message = ticked.length
-    ? `Hi Tobi, about my website:\n${problems.filter((p) => ticked.includes(p)).map((p) => `- ${p}`).join('\n')}\nCan you help?`
+  const toggle = (item, only) => setTicked((all) => {
+    if (all.includes(item)) return all.filter((i) => i !== item);
+    return [...all.filter((i) => !only.includes(i)), item];
+  });
+  const lines = groups
+    .map(([, label, items]) => [label, items.filter((i) => ticked.includes(i))])
+    .filter(([, items]) => items.length > 0)
+    .map(([label, items]) => `${label}: ${items.join(', ')}.`);
+  const message = lines.length
+    ? `Hi Tobi, about my website.\n${lines.join('\n')}\nCan you help?`
     : 'Hi Tobi, can you take a look at my website?';
 
   return (
     <div className="checklist">
-      <div>
+      <div className="checklist-top">
         <h2>What’s wrong with your website?</h2>
-        <p>Tick what sounds familiar. It goes straight into your WhatsApp message, so you don’t have to explain it twice.</p>
+        <p>Tap what fits. Your WhatsApp message writes itself, so you don’t have to explain it twice.</p>
       </div>
-      <fieldset>
-        <legend className="sr-only">Problems with your website</legend>
-        {problems.map((item) => (
-          <label key={item}>
-            <input type="checkbox" checked={ticked.includes(item)} onChange={() => toggle(item)} />
-            <span className="tick" aria-hidden><Check size={18} strokeWidth={3} /></span>
-            {item}
-          </label>
+      <div className="checklist-groups">
+        {groups.map(([title, label, items]) => (
+          <fieldset key={title}>
+            <legend>{title}</legend>
+            {items.map((item) => (
+              <label key={item}>
+                <input type="checkbox" checked={ticked.includes(item)} onChange={() => toggle(item, label === 'When' ? items : [])} />
+                <span><Check size={18} strokeWidth={3} aria-hidden />{item}</span>
+              </label>
+            ))}
+          </fieldset>
         ))}
-      </fieldset>
+      </div>
       <div className="checklist-send">
-        <p role="status">{ticked.length ? `${ticked.length} ticked` : 'Nothing ticked yet'}</p>
-        <WhatsAppLink className="button button-light" message={message}>{ticked.length ? 'Send these to me' : 'Ask me to take a look'}</WhatsAppLink>
+        <p className="bubble" role="status">{message}</p>
+        <WhatsAppLink className="button button-light" message={message}>Send this to me on WhatsApp</WhatsAppLink>
       </div>
     </div>
   );

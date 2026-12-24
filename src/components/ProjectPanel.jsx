@@ -33,15 +33,18 @@ export const ProjectStack = ({ projects }) => (
   </div>
 );
 
-/** Smaller tiles for the rest of the work. */
-export const ProjectTiles = ({ projects }) => (
-  <ul className="tiles">
+/** The rest of the work as a list. Pointing at a row fills it with the project's colour. */
+export const ProjectList = ({ projects }) => (
+  <ul className="rows">
     {projects.map((project) => (
       <li key={project.slug}>
-        <Link to={`/projects/${project.slug}`} className="tile">
-          <span className="tile-shot"><img src={project.cover} alt="" width="1600" height="1000" loading="lazy" /></span>
+        <Link to={`/projects/${project.slug}`} className={`row on-${inkFor(project.color)}`} style={{ '--panel': project.color }}>
           <strong>{project.title}</strong>
-          <span>{project.tagline}</span>
+          <span className="row-text">
+            {project.tagline}
+            <small>{project.status}, {project.year}</small>
+          </span>
+          <img src={project.cover} alt="" width="1600" height="1000" loading="lazy" />
         </Link>
       </li>
     ))}

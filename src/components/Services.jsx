@@ -40,14 +40,18 @@ const services = [
   },
 ];
 
+/** On wide screens a strip opens as soon as the mouse is on it. Elsewhere, and by keyboard, it opens on press. */
 const Services = () => {
   const [open, setOpen] = useState(0);
+  const point = (event, i) => {
+    if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 64.01rem)').matches) setOpen(i);
+  };
   return (
     <div className="ribs">
       {services.map((service, i) => {
         const { name, Figure, title, text, includes } = service;
         return (
-        <section key={name} className={i === open ? 'rib open' : 'rib'} style={{ '--i': i }}>
+        <section key={name} className={i === open ? 'rib open' : 'rib'} style={{ '--i': i }} onPointerEnter={(event) => point(event, i)}>
           <h3>
             <button type="button" aria-expanded={i === open} aria-controls={`service-${i}`} onClick={() => setOpen(i)}>{name}</button>
           </h3>

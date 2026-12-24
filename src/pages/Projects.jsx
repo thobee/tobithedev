@@ -1,4 +1,4 @@
-import { ProjectStack, ProjectTiles } from '../components/ProjectPanel';
+import { ProjectList, ProjectStack } from '../components/ProjectPanel';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
 
@@ -11,7 +11,7 @@ const Projects = () => {
     <div className="wrap section page-top">
       <h1>The work, and the story behind it</h1>
       <ProjectStack projects={projects.filter((p) => p.featured)} />
-      <ProjectTiles projects={projects.filter((p) => !p.featured)} />
+      <ProjectList projects={projects.filter((p) => !p.featured)} />
     </div>
   );
 };

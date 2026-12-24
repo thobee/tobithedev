@@ -7,7 +7,8 @@ const keys = {
   template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
   publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
 };
-const empty = { name: '', email: '', message: '' };
+const needs = ['Web app', 'Business website', 'Redesign', 'Payments', 'Admin dashboard', 'Not sure yet'];
+const empty = { name: '', email: '', need: '', message: '' };
 
 const Contact = () => {
   const [form, setForm] = useState(empty);
@@ -23,7 +24,7 @@ const Contact = () => {
       await emailjs.send(
         keys.service,
         keys.template,
-        { user_name: form.name, user_email: form.email, message: form.message },
+        { user_name: form.name, user_email: form.email, message: form.need ? `Needs: ${form.need}\n\n${form.message}` : form.message },
         { publicKey: keys.publicKey },
       );
       setForm(empty);
@@ -51,14 +52,23 @@ const Contact = () => {
         </div>
 
         <form onSubmit={send}>
+          <fieldset>
+            <legend>What do you need?</legend>
+            {needs.map((need) => (
+              <label key={need}>
+                <input type="radio" name="need" value={need} checked={form.need === need} onChange={set} />
+                <span>{need}</span>
+              </label>
+            ))}
+          </fieldset>
           <label>Your name
             <input name="name" value={form.name} onChange={set} required autoComplete="name" />
           </label>
           <label>Your email
             <input name="email" type="email" value={form.email} onChange={set} required autoComplete="email" />
           </label>
-          <label>What do you need?
-            <textarea name="message" rows={5} value={form.message} onChange={set} required />
+          <label>Tell me about it
+            <textarea name="message" rows={4} placeholder="What it’s for, who will use it, and when you need it" value={form.message} onChange={set} required />
           </label>
           <button className="button" disabled={state === 'sending'}>
             {state === 'sending' ? 'Sending…' : 'Send by email'}

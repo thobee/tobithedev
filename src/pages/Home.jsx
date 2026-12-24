@@ -3,19 +3,13 @@ import portrait from '../assets/portrait.webp';
 import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
 import Checklist from '../components/Checklist';
 import GlassPortrait from '../components/GlassPortrait';
-import { ProjectStack, ProjectTiles } from '../components/ProjectPanel';
+import { ProjectList, ProjectStack } from '../components/ProjectPanel';
+import Process from '../components/Process';
 import Services from '../components/Services';
 import WhatsAppLink from '../components/WhatsAppLink';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
 import { everydayTools } from '../tools';
-
-const steps = [
-  ['You tell me the idea', 'Rough is fine. A WhatsApp message is enough to start.'],
-  ['I send a scope and a price', 'In writing, so we both know what’s included.'],
-  ['You watch it take shape', 'A private link you can open on your phone while I build.'],
-  ['We go live', 'On your domain, with a walk-through of how to run it.'],
-];
 
 const years = [
   ['2023', 'Finished Computer Science at Sokoto State University and joined Notzero Technology as a full-stack developer.'],
@@ -34,22 +28,27 @@ const Home = () => {
 
   return (
     <>
-      <section className="wrap">
-        <div className="hero">
-          <GlassPortrait />
-          <div className="hero-text">
+      <section className="wrap hero">
+        <div className="hero-main">
+          <div>
             <p className="available">Available for freelance work</p>
             <h1>I build the app your business runs on</h1>
             <p className="lead">
-              I’m Tobi, a freelance full-stack developer in Abuja. Bring me the blurry idea and
-              I’ll handle the payments, the logins, the admin and the pages your customers see.
+              I’m Tobi, a freelance full-stack developer in Abuja. I handle the payments,
+              the logins, the admin and the pages your customers see.
             </p>
             <div className="actions">
               <WhatsAppLink>Message me on WhatsApp</WhatsAppLink>
               <Link className="button button-quiet" to="/#work">See the work</Link>
             </div>
           </div>
+          <GlassPortrait />
         </div>
+        <ul className="hero-names" aria-label="Products I’ve built">
+          {projects.slice(0, 6).map((p) => (
+            <li key={p.slug}><Link to={`/projects/${p.slug}`} style={{ '--panel': p.color }}>{p.title}</Link></li>
+          ))}
+        </ul>
       </section>
 
       <section id="work" className="wrap band">
@@ -58,25 +57,15 @@ const Home = () => {
           <p>Each one has a story: the problem, what I built, and what I’d tell you about it over a call.</p>
         </div>
         <ProjectStack projects={featured} />
-        {rest.length > 0 && <ProjectTiles projects={rest} />}
+        {rest.length > 0 && <ProjectList projects={rest} />}
       </section>
 
-      <section id="how" className="band process">
-        <div className="wrap">
-          <div className="band-head">
-            <h2>Blurry idea in, working product out</h2>
-            <p>That’s OyaCode below, coming into focus the way your project will.</p>
-          </div>
-          <ol>
-            {steps.map(([title, text], i) => (
-              <li key={title} style={{ '--i': i }}>
-                <div className="slab" aria-hidden><img src="/projects/oyacode-home.webp" alt="" width="1600" height="1000" loading="lazy" /></div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
+      <section id="how" className="wrap band">
+        <div className="band-head">
+          <h2>Blurry idea in, working product out</h2>
+          <p>An example of how it goes, using OyaCode, my own product.</p>
         </div>
+        <Process />
       </section>
 
       <section id="services" className="wrap band">
