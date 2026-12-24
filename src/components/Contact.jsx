@@ -61,12 +61,14 @@ const Contact = () => {
               </label>
             ))}
           </fieldset>
-          <label>Your name
-            <input name="name" value={form.name} onChange={set} required autoComplete="name" />
-          </label>
-          <label>Your email
-            <input name="email" type="email" value={form.email} onChange={set} required autoComplete="email" />
-          </label>
+          <div className="pair">
+            <label>Your name
+              <input name="name" value={form.name} onChange={set} required autoComplete="name" />
+            </label>
+            <label>Your email
+              <input name="email" type="email" value={form.email} onChange={set} required autoComplete="email" />
+            </label>
+          </div>
           <label>Tell me about it
             <textarea name="message" rows={4} placeholder="What it’s for, who will use it, and when you need it" value={form.message} onChange={set} required />
           </label>

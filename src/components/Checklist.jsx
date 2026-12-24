@@ -3,9 +3,9 @@ import { useState } from 'react';
 import WhatsAppLink from './WhatsAppLink';
 
 const groups = [
-  ['What’s not working', 'Problems', ['It looks old', 'It’s hard to use on a phone', 'It’s slow', 'People visit but don’t message', 'I can’t update it myself', 'I don’t have a website yet']],
-  ['What you want it to do', 'I want', ['Take payments online', 'Take bookings or orders', 'Let customers log in', 'Show up on Google', 'Give me an admin page', 'Explain what we do']],
-  ['When you need it', 'When', ['As soon as possible', 'In the next few months', 'I’m only asking for now']],
+  ['What’s not working', 'Problems', ['It looks old', 'It’s slow', 'It’s hard to use on a phone', 'People visit but don’t message', 'I can’t update it', 'I don’t have one yet']],
+  ['What you want on it', 'I want', ['Payments', 'Bookings or orders', 'Customer logins', 'An admin page', 'To show up on Google']],
+  ['When you need it', 'When', ['As soon as possible', 'In a few months', 'Just asking']],
 ];
 
 /** Visitors tick what applies and watch the WhatsApp message write itself. */

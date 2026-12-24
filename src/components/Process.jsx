@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 const steps = [
   ['You tell me the idea', 'Rough is fine. A WhatsApp message is enough to start.'],
   ['I send a scope and a price', 'In writing, so we both know what’s included before any work starts.'],
-  ['You watch it take shape', 'You get a private link to open on your phone. Tell me what to change while I build.'],
+  ['You watch it take shape', 'You get a private link to open on your phone, and a message from me as each part is ready.'],
   ['We go live', 'On your own domain, with a walk-through of how to run it.'],
 ];
 
@@ -27,8 +27,8 @@ const scenes = [
   <div key="preview" className="preview">
     <img src="/projects/oyacode-phone.webp" alt="" width="780" height="1688" loading="lazy" />
     <div className="chat">
-      <p>Can the balance be bigger?</p>
-      <p className="mine">Done. Refresh your link.</p>
+      <p className="mine">The wallet is ready. Open your link.</p>
+      <p>Just paid in and it showed. Nice!</p>
     </div>
   </div>,
   <p key="live" className="live">Live on your domain</p>,
