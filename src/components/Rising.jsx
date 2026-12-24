@@ -1,4 +1,6 @@
-const heights = [34, 52, 44, 66, 58, 82, 70, 94, 78, 100, 86, 72, 90, 64, 76, 50, 60, 38];
+const COUNT = 36;
+/** Tallest in the middle, with every other one a little shorter. */
+const heights = Array.from({ length: COUNT }, (_, i) => Math.round(35 + 65 * Math.sin((Math.PI * (i + 0.5)) / COUNT) - (i % 2) * 14 - (i % 3) * 5));
 
 /** The footer's letter i, many times over, growing out of the footer as it scrolls into view. */
 const Rising = () => (

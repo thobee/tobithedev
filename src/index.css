@@ -564,23 +564,23 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .rising span:nth-child(5n + 3), .signature span:nth-child(5n + 6) { --dot: #cdebc5; }
 .rising span:nth-child(5n + 4), .signature span:nth-child(5n + 7) { --dot: var(--tan); }
 .rising span:nth-child(5n + 5), .signature span:nth-child(5n + 8) { --dot: #f6c3a5; }
-.rising { --top: 7vw; view-timeline: --rising; display: flex; align-items: flex-end; gap: 1.1vw; height: calc(var(--top) + clamp(8rem, 16vw, 18rem)); margin-top: 1rem; padding-inline: 1.1vw; overflow: clip; }
+.rising { --top: 3.75vw; view-timeline: --rising; display: flex; align-items: flex-end; gap: 0.75vw; height: calc(var(--top) + clamp(3.5rem, 6.5vw, 7rem)); margin-top: 1rem; padding-inline: 0.75vw; overflow: clip; }
 .rising span { position: relative; flex: 1; height: calc((100% - var(--top)) * var(--tall)); background: var(--ink); }
-.rising i { position: absolute; bottom: calc(100% + 0.9vw); left: 50%; width: 128%; aspect-ratio: 1; border-radius: 50%; background: var(--dot); translate: -50% 0; transition: translate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
-.rising span:hover i { translate: -50% -1rem; }
+.rising i { position: absolute; bottom: calc(100% + 0.4vw); left: 50%; width: 128%; aspect-ratio: 1; border-radius: 50%; background: var(--dot); translate: -50% 0; transition: translate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.rising span:hover i { translate: -50% -0.5rem; }
 @supports (animation-timeline: view()) {
-  .rising span, .rising i { animation: grow linear both; animation-timeline: --rising; animation-range: cover calc(2% + var(--i) * 0.5%) cover calc(26% + var(--i) * 0.5%); }
-  .rising i { animation-name: land; animation-range: cover calc(12% + var(--i) * 0.6%) cover calc(30% + var(--i) * 0.6%); }
+  .rising span, .rising i { animation: grow linear both; animation-timeline: --rising; animation-range: cover calc(2% + var(--i) * 0.25%) cover calc(26% + var(--i) * 0.25%); }
+  .rising i { animation-name: land; animation-range: cover calc(12% + var(--i) * 0.3%) cover calc(30% + var(--i) * 0.3%); }
 }
 @keyframes grow { from { transform: translateY(100%); } }
-@keyframes land { from { transform: translateY(-14rem); opacity: 0; } 70% { transform: translateY(0); opacity: 1; } 85% { transform: translateY(-0.75rem); } }
+@keyframes land { from { transform: translateY(-6rem); opacity: 0; } 70% { transform: translateY(0); opacity: 1; } 85% { transform: translateY(-0.375rem); } }
 @media (max-width: 52rem) {
-  .rising { --top: 9.5vw; gap: 2.4vw; padding-inline: 2.4vw; }
-  .rising span:is(:nth-child(-n + 4), :nth-child(n + 17)) { display: none; }
-  .rising i { bottom: calc(100% + 1.6vw); }
+  .rising { --top: 6vw; gap: 1.4vw; padding-inline: 1.4vw; }
+  .rising span:is(:nth-child(-n + 8), :nth-child(n + 29)) { display: none; }
+  .rising i { bottom: calc(100% + 0.8vw); }
 }
 
-.footer { --focus: #ffd9a0; position: relative; margin-top: -1px; padding-block: 4.5rem 2rem; background: linear-gradient(90deg, rgb(255 255 255 / 7%) 1px, transparent 0) 2.25rem 0 / 12rem 100%, linear-gradient(rgb(255 255 255 / 7%) 1px, transparent 0) 0 8rem / 100% 12rem, var(--ink); color: var(--light-soft); overflow: clip; }
+.footer { --focus: #ffd9a0; position: relative; margin-top: -1px; padding-block: 3rem 2rem; background: linear-gradient(90deg, rgb(255 255 255 / 7%) 1px, transparent 0) 2.25rem 0 / 12rem 100%, linear-gradient(rgb(255 255 255 / 7%) 1px, transparent 0) 0 8rem / 100% 12rem, var(--ink); color: var(--light-soft); overflow: clip; }
 .footer-top, .footer-end { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .footer button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 1.5px solid #6d645b; border-radius: 999px; background: none; color: var(--light); font: 550 1rem/1.2 var(--face); cursor: pointer; transition: border-color 0.15s; }
 .footer button:hover { border-color: var(--light); }
@@ -595,7 +595,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
 .footer a { display: inline-block; padding-block: 0.5rem; text-decoration: none; }
 .footer a:hover { text-decoration: underline; color: var(--light); }
-.signature { margin-block: 2rem 1.5rem; font-size: min(24.5vw, 20rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; color: var(--tan); white-space: nowrap; }
+.signature { margin-block: 2.5rem 2rem; font-size: clamp(3.75rem, 13vw, 11rem); text-align: center; font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; color: var(--tan); white-space: nowrap; }
+@media (max-width: 40rem) { .signature { text-align: left; } }
 
 /* One project */
 .case-top { margin-bottom: var(--section); padding-top: clamp(2.5rem, 6vw, 5rem); background: linear-gradient(var(--panel) 0 0) top / 100% calc(100% - clamp(3rem, 10vw, 9rem)) no-repeat; }
