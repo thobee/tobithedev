@@ -18,7 +18,7 @@ const Tools = () => {
 
   return (
     <div className="wrap">
-      <div className="frame block tools">
+      <div className="tools">
         <h1>The tools I build with</h1>
         <p className="lead">
           You don’t need to know these names to work with me. Here’s what each group does for your

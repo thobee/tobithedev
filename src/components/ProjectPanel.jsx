@@ -1,36 +1,49 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { inkFor } from '../lib/ink';
 
-/** A tall card in a pastel of the product's colour. On large screens the cards stack as you scroll. */
+const Shots = ({ project }) => {
+  const second = project.gallery.at(-1);
+  const [isPhone, setIsPhone] = useState(false);
+  return (
+    <div className={`shots ${second ? (isPhone ? 'with-phone' : 'with-screen') : ''}`}>
+      <img src={project.cover} alt={`${project.title} on screen`} width="1600" height="1000" loading="lazy" />
+      {second && (
+        <img src={second} alt="" loading="lazy" onLoad={(e) => setIsPhone(e.target.naturalHeight > e.target.naturalWidth)} />
+      )}
+    </div>
+  );
+};
+
+/** A full-colour stage for each project. On large screens they stack as you scroll. */
 export const ProjectStack = ({ projects }) => (
   <div className="stack">
     {projects.map((project, i) => (
-      <Link key={project.slug} to={`/projects/${project.slug}`} className="card" style={{ '--panel': project.color, '--i': i }}>
-        <div className="card-bar">
-          <span>{project.year}</span>
-          <span>{project.status}</span>
-        </div>
+      <Link key={project.slug} to={`/projects/${project.slug}`} className={`stage ink-${inkFor(project.color)}`} style={{ '--panel': project.color, '--i': i }}>
         <h3>{project.title}</h3>
-        <p className="card-line">{project.tagline}</p>
-        <ul className="card-facts">
-          {project.built.split('\n').filter(Boolean).slice(0, 2).map((line) => <li key={line}>{line}</li>)}
-        </ul>
-        <span className="card-more">Read the story</span>
-        <img src={project.cover} alt={`${project.title} on screen`} width="1600" height="1000" loading="lazy" />
+        <p className="stage-status">{project.status}, {project.year}</p>
+        <div className="stage-text">
+          <p>{project.tagline}</p>
+          <ul>{project.built.split('\n').filter(Boolean).slice(0, 2).map((line) => <li key={line}>{line}</li>)}</ul>
+          <span className="stage-more">Read the story</span>
+        </div>
+        <Shots project={project} />
       </Link>
     ))}
   </div>
 );
 
-/** A compact row for the rest of the work. */
-export const ProjectRow = ({ project }) => (
-  <li>
-    <Link to={`/projects/${project.slug}`} className="row">
-      <img src={project.cover} alt="" width="1600" height="1000" loading="lazy" style={{ background: project.color }} />
-      <span className="row-text">
-        <strong>{project.title}</strong>
-        <span>{project.tagline}</span>
-      </span>
-      <span className="row-status">{project.status}, {project.year}</span>
-    </Link>
-  </li>
+/** Smaller tiles for the rest of the work. */
+export const ProjectTiles = ({ projects }) => (
+  <ul className="tiles">
+    {projects.map((project) => (
+      <li key={project.slug}>
+        <Link to={`/projects/${project.slug}`} className="tile">
+          <span className="tile-shot"><img src={project.cover} alt="" width="1600" height="1000" loading="lazy" /></span>
+          <strong>{project.title}</strong>
+          <span>{project.tagline}</span>
+        </Link>
+      </li>
+    ))}
+  </ul>
 );

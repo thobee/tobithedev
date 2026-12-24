@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import portrait from '../assets/portrait.webp';
 import { EMAIL, PHONE } from '../site';
 import WhatsAppLink from './WhatsAppLink';
 
@@ -38,9 +37,8 @@ const Contact = () => {
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-      <div className="frame contact-grid">
+      <div className="contact-grid">
         <div>
-          <img className="contact-face" src={portrait} alt="" width="711" height="804" loading="lazy" />
           <h2>Your vision, my build. Let’s bring it to life</h2>
           <p className="lead">Looking for something different? Tell me your idea, even a rough one. I usually reply within a couple of hours.</p>
           <WhatsAppLink className="button">Message me on WhatsApp</WhatsAppLink>
@@ -62,7 +60,7 @@ const Contact = () => {
           <label>What do you need?
             <textarea name="message" rows={5} value={form.message} onChange={set} required />
           </label>
-          <button className="button button-quiet" disabled={state === 'sending'}>
+          <button className="button" disabled={state === 'sending'}>
             {state === 'sending' ? 'Sending…' : 'Send by email'}
           </button>
           <p role="status">

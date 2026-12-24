@@ -1,5 +1,5 @@
 import { Drawer, Laptop, Phone, Relay, Vault } from '@lucasmarkes/hairline/react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import WhatsAppLink from './WhatsAppLink';
 
 const services = [
@@ -41,51 +41,29 @@ const services = [
 ];
 
 const Services = () => {
-  const [current, setCurrent] = useState(0);
-  const tabs = useRef([]);
-  const { Figure, name, title, text, includes } = services[current];
-
-  const onKeyDown = (event) => {
-    const last = services.length - 1;
-    const next = { ArrowRight: current === last ? 0 : current + 1, ArrowLeft: current === 0 ? last : current - 1, Home: 0, End: last }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    setCurrent(next);
-    tabs.current[next].focus();
-  };
-
+  const [open, setOpen] = useState(0);
   return (
-    <>
-      <div className="tabs" role="tablist" aria-label="Services" onKeyDown={onKeyDown}>
-        {services.map((service, i) => (
-          <button
-            key={service.name}
-            ref={(el) => { tabs.current[i] = el; }}
-            type="button"
-            role="tab"
-            id={`service-${i}`}
-            aria-controls="service-panel"
-            aria-selected={i === current}
-            tabIndex={i === current ? 0 : -1}
-            onClick={() => setCurrent(i)}
-          >
-            {service.name}
-          </button>
-        ))}
-      </div>
-      <div className="offer" role="tabpanel" id="service-panel" aria-labelledby={`service-${current}`}>
-        <div className="offer-main">
-          <div className="offer-figure"><Figure key={name} intensity={0.7} /></div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-          <WhatsAppLink message={`Hi Tobi, I'd like a price for: ${name}.`}>Ask for a price</WhatsAppLink>
-        </div>
-        <div className="offer-list">
-          <h4>What you get</h4>
-          <ul>{includes.map((item) => <li key={item}>{item}</li>)}</ul>
-        </div>
-      </div>
-    </>
+    <div className="ribs">
+      {services.map((service, i) => {
+        const { name, Figure, title, text, includes } = service;
+        return (
+        <section key={name} className={i === open ? 'rib open' : 'rib'} style={{ '--i': i }}>
+          <h3>
+            <button type="button" aria-expanded={i === open} aria-controls={`service-${i}`} onClick={() => setOpen(i)}>{name}</button>
+          </h3>
+          <div id={`service-${i}`} className="rib-body" hidden={i !== open}>
+            <div className="rib-main">
+              <div className="rib-figure"><Figure intensity={0.8} /></div>
+              <h4>{title}</h4>
+              <p>{text}</p>
+              <WhatsAppLink message={`Hi Tobi, I'd like a price for: ${name}.`}>Ask for a price</WhatsAppLink>
+            </div>
+            <ul aria-label="What you get">{includes.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+        </section>
+        );
+      })}
+    </div>
   );
 };
 
