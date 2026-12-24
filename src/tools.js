@@ -13,6 +13,7 @@ import { projects } from './site';
 const groups = [
   {
     title: 'What your customers see',
+    color: '#5aa9ff',
     text: 'The screens, buttons and movement. These keep a site quick and comfortable on a phone.',
     tools: [
       ['React', SiReact, '#0b7f9e'], ['Next.js', SiNextdotjs, '#17130f'], ['TypeScript', SiTypescript, '#3178c6'],
@@ -23,6 +24,7 @@ const groups = [
   },
   {
     title: 'What runs behind it',
+    color: '#ff9a4d',
     text: 'Logins, payments, orders and messages. The part nobody sees until it goes wrong.',
     tools: [
       ['Node.js', SiNodedotjs, '#3c873a'], ['Express', SiExpress, '#17130f'], ['Python', SiPython, '#3776ab'],
@@ -31,6 +33,7 @@ const groups = [
   },
   {
     title: 'Where your data lives',
+    color: '#4fc27a',
     text: 'Customers, orders and records, stored so you can find them again.',
     tools: [
       ['MongoDB', SiMongodb, '#3b8f3e'], ['PostgreSQL', SiPostgresql, '#4169e1'], ['MySQL', SiMysql, '#3a6f94'],
@@ -39,6 +42,7 @@ const groups = [
   },
   {
     title: 'How I test and launch',
+    color: '#9b7bff',
     text: 'Every change is saved, checked and put online without taking your site down.',
     tools: [
       ['Git', SiGit, '#e0452a'], ['GitHub', SiGithub, '#17130f'], ['Vercel', SiVercel, '#17130f'],
@@ -48,6 +52,7 @@ const groups = [
   },
   {
     title: 'How I design',
+    color: '#ffd23f',
     text: 'You see the look and agree on it before I write the code.',
     tools: [['Figma', SiFigma, '#e0441a'], ['Photoshop', DiPhotoshop, '#0a78c2'], ['Canva', Palette, '#0097a0']],
   },
