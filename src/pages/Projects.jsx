@@ -1,45 +1,23 @@
-import { motion } from 'framer-motion';
-import MinimalHeader from '../components/MinimalHeader';
-import ContactCTA from '../components/ContactCTA';
-import MegaFooter from '../components/MegaFooter';
-import FloatingDock from '../components/ui/FloatingDock';
-import Container from '../components/ui/Container';
-import ProjectTile from '../components/ui/ProjectTile';
-import { projects } from '../data/projects';
+import { ProjectPanel, ProjectRow } from '../components/ProjectPanel';
+import usePageMeta from '../lib/usePageMeta';
+import { projects } from '../site';
 
-const ProjectsPage = () => (
-  <>
-    <MinimalHeader />
-    <main className="section-light min-h-screen pt-24 md:pt-28 pb-28 md:pb-24">
-      <Container>
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="heading-section heading-editorial lowercase max-w-4xl mb-10 md:mb-20"
-        >
-          welcome to my realm of wild projects and awesome creations.
-        </motion.h1>
+const Projects = () => {
+  usePageMeta(
+    'Work by Tobi Oyewole, freelance full-stack developer | tobithedev',
+    `The problem, the build and the result behind ${projects.slice(0, 4).map((p) => p.title).join(', ')} and more.`,
+  );
+  return (
+    <div className="wrap section page-top">
+      <h1>The work, and the story behind it</h1>
+      <div className="panels">
+        {projects.filter((p) => p.featured).map((p) => <ProjectPanel key={p.slug} project={p} />)}
+      </div>
+      <ul className="rows">
+        {projects.filter((p) => !p.featured).map((p) => <ProjectRow key={p.slug} project={p} />)}
+      </ul>
+    </div>
+  );
+};
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 md:gap-y-12">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 + index * 0.08 }}
-            >
-              <ProjectTile {...project} />
-            </motion.div>
-          ))}
-        </div>
-      </Container>
-
-      <FloatingDock fixed />
-    </main>
-    <ContactCTA />
-    <MegaFooter />
-  </>
-);
-
-export default ProjectsPage;
+export default Projects;

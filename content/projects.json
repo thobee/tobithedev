@@ -1,0 +1,144 @@
+[
+  {
+    "slug": "oyacode",
+    "title": "OyaCode",
+    "tagline": "Virtual numbers for verification codes, paid from a naira wallet",
+    "status": "In development",
+    "year": "2026",
+    "link": "",
+    "color": "#ffd23f",
+    "cover": "/projects/oyacode-home.webp",
+    "gallery": [
+      "/projects/oyacode-dashboard.webp",
+      "/projects/oyacode-phone.webp"
+    ],
+    "featured": true,
+    "problem": "People buy a number, wait for a code that never arrives, and then have to chase someone for their money. OyaCode is my answer to that: if no code lands, the money goes back to the wallet without anyone asking.",
+    "built": "A wallet that takes bank transfer and crypto, where every naira in or out leaves a record.\nOrders that charge first, then move to a backup supplier if the first one fails.\nAutomatic refunds that can only happen once per order, even if the same message arrives twice.\nAn admin for prices, orders, deposits and users.\nThe brand too: the name, the yellow stickers and the way it talks.",
+    "journey": "I started with the money, not the screens. Before any page existed I wrote the rules: amounts are stored in kobo, a balance only changes through one function, and every change writes a line in the ledger at the same moment. That way a retry or a duplicate payment alert can't credit anybody twice.\n\nThe second lesson came from researching suppliers. They can go down or shut completely, so nothing in OyaCode depends on just one. Each supplier sits behind the same small interface, and I can switch one off without touching the rest.\n\nOnly then did I design it. The first look was royal blue. I dropped it for yellow, black outlines and a voice that sounds like someone you know.",
+    "outcome": "The full app runs end to end in demo mode. Testing with live suppliers and payment companies comes next, before launch.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Tailwind CSS"
+    ]
+  },
+  {
+    "slug": "healthseeker",
+    "title": "HealthSeeker",
+    "tagline": "Text a doctor, nurse or dietitian from your phone",
+    "status": "Private testing",
+    "year": "2026",
+    "link": "",
+    "color": "#0b4f48",
+    "cover": "/projects/healthseeker-home.webp",
+    "gallery": [
+      "/projects/healthseeker-dashboard.webp",
+      "/projects/healthseeker-phone.webp"
+    ],
+    "featured": true,
+    "problem": "Simple medical advice can mean a long trip, a long wait and a price you only learn at the end. HealthSeeker lets an adult in Nigeria see the price first, talk to a professional by text, and keep the record afterwards.",
+    "built": "Booking that holds a slot while the patient pays, then confirms it.\nA private consultation chat with a timer the server controls, plus a warning before time runs out.\nPrescriptions, test results and care summaries saved to the patient's dashboard.\nSeparate roles, so support and finance staff don't see medical records by default.\nA licence review for every professional before they can see patients.",
+    "journey": "With health, I had to write down what the product must not do before anything else. It isn't for emergencies, it doesn't diagnose, and nobody becomes a doctor by picking \"doctor\" on a sign-up form. Those limits shaped the screens as much as the features did.\n\nThe first plan was one Next.js app. We changed it to React with a separate Express server and a background worker, so timers and reminders keep running even when nobody has the page open.\n\nThen we built it for the phone. Big buttons, few choices, and the price in view before anyone pays.",
+    "outcome": "In private testing with sample data. It isn't open to patients yet, and won't be until the clinical, privacy and legal reviews are done.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "slug": "vmc",
+    "title": "VMC",
+    "tagline": "A movie community's members' site, with paid plans and its own admin",
+    "status": "Live",
+    "year": "2026",
+    "link": "",
+    "color": "#0f2a20",
+    "cover": "/projects/vmc-admin.webp",
+    "gallery": [
+      "/projects/vmc-support.webp"
+    ],
+    "featured": true,
+    "problem": "A paid community needs to know who has paid, whose plan has run out and who should still get in. VMC does that checking itself, so nobody has to go through receipts by hand.",
+    "built": "Accounts and paid plans, with access that opens on payment and ends on the expiry date.\nAn admin for the catalogue, payments, members and support, protected by a second login code.\nA Telegram bot that publishes updates from a chat, without opening the admin.\nA nightly report with visitors, sign-ups and revenue compared with the day before.\nA blog and a support desk.",
+    "journey": "VMC is the one that went live, so the work moved from features to keeping it steady: sharing database connections, limiting repeated login attempts, and caching the catalogue while payment checks stay live.\n\nPublishing had to be quick from a phone. So I built a Telegram bot that asks a few questions with buttons, publishes the update and prepares the WhatsApp post.\n\nThen came the numbers. The site counts its own visits, and the bot sends a report every night, so the day's sign-ups and revenue arrive without opening a dashboard.",
+    "outcome": "Live since November 2026, with paid memberships.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Telegram Bot API"
+    ]
+  },
+  {
+    "slug": "justhome",
+    "title": "JustHome",
+    "tagline": "Find, save and arrange to view homes for rent",
+    "status": "Live",
+    "year": "2025",
+    "link": "https://justhome-estate.vercel.app",
+    "color": "#d9e6c8",
+    "cover": "/projects/justhome-home.webp",
+    "gallery": [
+      "/projects/justhome-search.webp"
+    ],
+    "featured": false,
+    "problem": "Looking for a place to rent means repeating the same questions to different agents. I wanted one place to search by area and budget, keep a shortlist and ask for a viewing.",
+    "built": "Search by location, type of home and monthly budget.\nSaved homes and viewing requests tied to an account.\nGuides for Lagos, Abuja and Ibadan.\nPages that search engines can read and that load quickly on a phone.",
+    "journey": "This was a project I set myself, to take one product all the way from sign-up to dashboard. I've come back to it since to fix the account area and the sign-in flow.\n\nThe example homes are labelled as samples.",
+    "outcome": "Live and open to browse, with sample listings.",
+    "stack": [
+      "JavaScript",
+      "Firebase",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "slug": "babavee-studio",
+    "title": "BabaVee Studio",
+    "tagline": "Brand and website for my own studio",
+    "status": "Live",
+    "year": "2026",
+    "link": "https://babaveestudio.vercel.app/",
+    "color": "#ff6b2c",
+    "cover": "/projects/babavee-home.webp",
+    "gallery": [],
+    "featured": false,
+    "problem": "My studio needed a home that shows the work first and makes it easy to start a conversation.",
+    "built": "The BV mark, the dark and orange look, and the site itself.\nWork, services and common questions on one page.\nA contact form and a WhatsApp button that's always within reach.",
+    "journey": "I redesigned it around one dark and orange system and moved real work up to the top.",
+    "outcome": "Live.",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion"
+    ]
+  },
+  {
+    "slug": "track-progress",
+    "title": "Track Progress",
+    "tagline": "Landing page for a goal-tracking product",
+    "status": "Live",
+    "year": "2025",
+    "link": "https://trackprogress-ten.vercel.app/",
+    "color": "#c9d3ff",
+    "cover": "/projects/track-progress-home.webp",
+    "gallery": [],
+    "featured": false,
+    "problem": "Explain a productivity app in one page and get people to sign up.",
+    "built": "A responsive landing page with animated sections, feature highlights and a clear sign-up path.",
+    "journey": "",
+    "outcome": "Live as a design and front-end study.",
+    "stack": [
+      "React",
+      "Framer Motion",
+      "Tailwind CSS"
+    ]
+  }
+]

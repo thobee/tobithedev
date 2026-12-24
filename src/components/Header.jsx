@@ -1,0 +1,19 @@
+import { Link } from 'react-router-dom';
+import portrait from '../assets/portrait.webp';
+import WhatsAppLink from './WhatsAppLink';
+
+const Header = () => (
+  <header className="header wrap">
+    <Link to="/" className="brand">
+      <img src={portrait} alt="" width="36" height="41" />
+      tobithedev
+    </Link>
+    <nav aria-label="Main">
+      <Link to="/projects">Work</Link>
+      <Link to="/#story">Story</Link>
+      <WhatsAppLink className="button button-small">WhatsApp</WhatsAppLink>
+    </nav>
+  </header>
+);
+
+export default Header;

@@ -1,131 +1,40 @@
-# Tobi the Dev — Portfolio
+# tobithedev
 
-A polished, responsive portfolio website for Mubarak “Tobi” Oyewole — a full-stack web developer and designer based in Abuja, Nigeria.
+The portfolio of Mubarak Tobi Oyewole, freelance full-stack developer in Abuja: https://tobithedev.vercel.app
 
-The site combines editorial visual design with smooth motion, project showcases, a skills overview, and a working contact form so visitors can explore the work and start a conversation.
+Built with React, Vite and plain CSS. Line drawings by [Hairline](https://github.com/lucasmarkes/hairline), admin controls by [Astryx](https://github.com/meta/astryx).
 
-[![Live site](https://img.shields.io/badge/Live%20site-tobithedev.vercel.app-111111?style=flat-square&logo=vercel&logoColor=white)](https://tobithedev.vercel.app)
-[![Built with React](https://img.shields.io/badge/Built%20with-React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com)
+## Add a project
 
-## Highlights
+Open `/admin` on the site, sign in, fill in the form and press **Publish project**. The page saves one commit to this repository and Vercel rebuilds the site, usually in about a minute.
 
-- Responsive portfolio experience for desktop, tablet, and mobile
-- Dedicated Home, Projects, and Skills routes
-- Framer Motion page transitions and scroll-based reveals
-- Lenis-powered smooth scrolling
-- Light and dark visual themes
-- Project showcase with live project links
-- Skills presented in a responsive bento-style layout
-- EmailJS-powered contact form with graceful configuration errors
-- Lazy-loaded routes with React Router
-- Vercel-ready deployment configuration
+This repository is public, so everything you publish can be read here too, including older versions.
 
-## Tech stack
+### First-time setup
 
-- React 19
-- Vite 7
-- React Router
-- Tailwind CSS
-- Framer Motion
-- Lenis
-- Lucide React and React Icons
-- EmailJS
-- Vercel
+1. On GitHub, open **Settings > Developer settings > Personal access tokens > Fine-grained tokens** and create a token. Give it access to **only this repository**, with **Contents: Read and write**.
+2. In Vercel, open the project's **Settings > Environment Variables** and add:
+   - `ADMIN_PASSWORD`: a password of 12 characters or more, used nowhere else
+   - `GITHUB_TOKEN`: the token from step 1
+3. Redeploy. When the token expires, make a new one and replace the value.
 
-## Featured projects
+Changing either value signs every browser out.
 
-| Project | Description | Link |
-| --- | --- | --- |
-| BabaVee Studio | Design and development agency website | [Visit site](https://babaveestudio.vercel.app/) |
-| JustHome Estate | Real estate platform | [Visit site](https://justhome-estate.vercel.app) |
-| Track Progress | Goal-tracking application | [Visit site](https://trackprogress-ten.vercel.app/) |
+## Run it
 
-## Getting started
-
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### Installation
-
-Clone the repository and install dependencies:
-
-~~~
-git clone https://github.com/thobee/tobithedev.git
-cd tobithedev
+```bash
 npm install
-~~~
-
-Create a local environment file:
-
-~~~
-cp .env.example .env
-~~~
-
-Then add your EmailJS credentials to .env:
-
-~~~env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-~~~
-
-Start the development server:
-
-~~~
+cp .env.example .env.local
 npm run dev
-~~~
+```
 
-Open the local URL shown by Vite, usually http://localhost:5173.
+`npm test` checks sign-in, publishing and the content rules. `npm run lint` and `npm run build` check the rest.
 
-## Available scripts
+## Where things are
 
-| Command | Purpose |
-| --- | --- |
-| npm run dev | Start the local development server |
-| npm run build | Create a production build |
-| npm run preview | Preview the production build locally |
-| npm run lint | Run ESLint |
-
-## Project structure
-
-~~~text
-src/
-├── components/   # Shared sections, navigation, footer, and UI primitives
-├── context/      # Theme context and client-side state
-├── data/         # Site content, navigation, and project data
-├── pages/        # Home, Projects, and Skills routes
-├── assets/       # Images, logo, and downloadable resume
-├── App.jsx       # Router, lazy-loaded pages, and smooth scrolling
-└── main.jsx      # Application entry point
-~~~
-
-Most portfolio content can be updated from:
-
-- src/data/site.js for navigation, social links, bio, and site URL
-- src/data/projects.js for project cards and live project links
-
-## Deployment
-
-This project is configured for Vercel. To deploy:
-
-1. Import the repository into Vercel.
-2. Keep the default Vite build settings, or use:
-   - Build command: npm run build
-   - Output directory: dist
-3. Add the VITE_EMAILJS_* environment variables in the Vercel project settings.
-4. Deploy.
-
-## Contact
-
-- Website: [tobithedev.vercel.app](https://tobithedev.vercel.app)
-- GitHub: [@thobithedev](https://github.com/thobee)
-- LinkedIn: [Mubarak Oyewole](https://www.linkedin.com/in/mubarak-oyewole-529b6a191/)
-- X: [@tobithedev_](https://x.com/tobithedev_)
-- Email: [oyestobi@gmail.com](mailto:oyestobi@gmail.com)
-
-## License
-
-This repository contains a personal portfolio project. Please contact the author before reusing branded assets, personal information, or portfolio content.
+- `content/projects.json`: every project, written by the admin page
+- `public/projects/`: project pictures
+- `src/pages`, `src/components`: the public site
+- `src/admin`: the admin page, loaded only at `/admin`
+- `api/admin`, `server`: sign-in and publishing, run by Vercel
+- `shared/projects.js`: the rules for a project, used by both sides

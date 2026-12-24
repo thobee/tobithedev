@@ -1,69 +1,52 @@
-import { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
-import DocumentMeta from './components/DocumentMeta';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import Header from './components/Header';
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+import Project from './pages/Project';
+import Projects from './pages/Projects';
 
-const Home = lazy(() => import('./pages/Home'));
-const ProjectsPage = lazy(() => import('./pages/Projects'));
-const SkillsPage = lazy(() => import('./pages/Skills'));
+const Admin = lazy(() => import('./admin/Admin'));
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+/** Goes to the #section in the address, or to the top on a new page. */
+function ScrollToPlace() {
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    if (window.lenis) {
-      window.lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, key]);
   return null;
 }
 
-function AppRoutes() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      smoothTouch: false,
-      touchMultiplier: 2,
-    });
-    window.lenis = lenis;
+const PublicSite = () => (
+  <>
+    <a className="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><Outlet /></main>
+    <Contact />
+    <Footer />
+  </>
+);
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-    return () => {
-      lenis.destroy();
-      if (window.lenis === lenis) delete window.lenis;
-    };
-  }, []);
-
-  return (
-    <>
-      <DocumentMeta />
-      <ScrollToTop />
-      <Suspense fallback={<div className="min-h-screen bg-[var(--color-surface)]" />}>
-        <Routes>
+const App = () => (
+  <BrowserRouter>
+    <ScrollToPlace />
+    <Suspense fallback={null}>
+      <Routes>
+        <Route element={<PublicSite />}>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/skills" element={<SkillsPage />} />
-        </Routes>
-      </Suspense>
-    </>
-  );
-}
-
-function App() {
-  return (
-    <BrowserRouter>
-      <div className="App min-h-screen bg-[var(--color-surface)]">
-        <AppRoutes />
-      </div>
-    </BrowserRouter>
-  );
-}
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/skills" element={<Navigate to="/#services" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+    </Suspense>
+  </BrowserRouter>
+);
 
 export default App;
