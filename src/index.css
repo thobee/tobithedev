@@ -234,7 +234,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .tool-group h3 { margin-top: auto; padding-top: 1rem; font-size: 1.125rem; }
 .tool-group li p { margin-top: 0.125rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.5; }
 @keyframes arrive { from { opacity: 0; transform: translateY(0.5rem); } }
-@media (min-width: 74rem) {
+@media (min-width: 78rem) {
   .tool-groups.picked .tool-group { grid-column: span 6; }
   .tool-groups.picked .tool-group:last-child:nth-child(odd) { grid-column: span 12; }
   .tool-groups:not(.picked) ul { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
