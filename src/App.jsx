@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Rising from './components/Rising';
 import Header from './components/Header';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
@@ -28,6 +29,7 @@ const PublicSite = () => (
     <Header />
     <main id="main"><Outlet /></main>
     <Contact />
+    <Rising />
     <Footer />
   </>
 );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import revealOnView from '../lib/revealOnView';
 import { EMAIL, PHONE } from '../site';
 import WhatsAppLink from './WhatsAppLink';
 
@@ -40,7 +41,11 @@ const Contact = () => {
       <div className="wrap">
       <div className="contact-grid">
         <div>
-          <h2>Your vision, my build. Let’s bring it to life</h2>
+          <h2 className="risers" ref={revealOnView}>
+            {['Your vision,', 'my build. Let’s', 'bring it to life'].map((line, i) => (
+              <span key={line} style={{ '--i': i }}><span>{line}</span>{' '}</span>
+            ))}
+          </h2>
           <p className="lead">Looking for something different? Tell me your idea, even a rough one. I usually reply within a couple of hours.</p>
           <WhatsAppLink className="button">Message me on WhatsApp</WhatsAppLink>
           <dl>

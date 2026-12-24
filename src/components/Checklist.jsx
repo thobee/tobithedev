@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
+import revealOnView from '../lib/revealOnView';
 import WhatsAppLink from './WhatsAppLink';
 
 const groups = [
@@ -29,12 +30,12 @@ const Checklist = () => {
         <h2>What’s wrong with your website?</h2>
         <p>Tap what fits. Your WhatsApp message writes itself, so you don’t have to explain it twice.</p>
       </div>
-      <div className="checklist-groups">
+      <div className="checklist-groups" ref={revealOnView}>
         {groups.map(([title, label, items]) => (
           <fieldset key={title}>
             <legend>{title}</legend>
-            {items.map((item) => (
-              <label key={item}>
+            {items.map((item, i) => (
+              <label key={item} style={{ '--i': i }}>
                 <input type="checkbox" checked={ticked.includes(item)} onChange={() => toggle(item, label === 'When' ? items : [])} />
                 <span><Check size={18} strokeWidth={3} aria-hidden />{item}</span>
               </label>

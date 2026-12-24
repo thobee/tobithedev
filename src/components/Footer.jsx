@@ -2,7 +2,8 @@ import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
-import { social } from '../site';
+import revealOnView from '../lib/revealOnView';
+import { social, whatsapp } from '../site';
 
 const abujaTime = () => new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Lagos' }).format(new Date());
 
@@ -27,11 +28,14 @@ const Footer = () => {
           </ul>
           <button type="button" onClick={() => window.scrollTo(0, 0)}><ArrowUp size={18} aria-hidden />Back to top</button>
         </div>
-        <p className="signature" aria-hidden>
-          {[...'tobiiiiiiii.'].map((letter, i) => <span key={i}>{letter}</span>)}
+        <p className="signature" aria-hidden ref={revealOnView}>
+          {[...'tobıııııııı.'].map((letter, i) => (
+            <span key={i} style={{ '--i': i }}>{letter}{letter === 'ı' && <i />}</span>
+          ))}
         </p>
         <div className="footer-end">
           <p>© {new Date().getFullYear()} Mubarak Tobi Oyewole</p>
+          <p className="footer-open"><a href={whatsapp()} target="_blank" rel="noopener noreferrer">Available for freelance work</a></p>
           <p>It’s {time} in Abuja</p>
         </div>
       </div>
