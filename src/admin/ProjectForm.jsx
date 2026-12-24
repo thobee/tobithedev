@@ -93,7 +93,11 @@ const ProjectForm = ({ project: initial, takenSlugs, pictures, addPicture, onPub
           accept="image/*"
           value={null}
           isLoading={preparing}
-          onChange={(file) => file && upload([file], (p, [cover]) => ({ ...p, cover }))}
+          onChange={(file) => {
+            if (!file) return;
+            clearError('cover');
+            upload([file], (p, [cover]) => ({ ...p, cover }));
+          }}
           status={errors.cover ? { type: 'error', message: errors.cover } : undefined}
           width="100%"
         />
