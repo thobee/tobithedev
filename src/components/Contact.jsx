@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import portrait from '../assets/portrait.webp';
 import { EMAIL, PHONE } from '../site';
 import WhatsAppLink from './WhatsAppLink';
 
@@ -36,11 +37,13 @@ const Contact = () => {
 
   return (
     <section id="contact" className="contact">
-      <div className="wrap contact-grid">
+      <div className="wrap">
+      <div className="frame contact-grid">
         <div>
-          <h2>Tell me what you want to build</h2>
-          <p className="lead">A rough idea is enough. I usually reply within a couple of hours.</p>
-          <WhatsAppLink className="button button-light">Message me on WhatsApp</WhatsAppLink>
+          <img className="contact-face" src={portrait} alt="" width="711" height="804" loading="lazy" />
+          <h2>Your vision, my build. Let’s bring it to life</h2>
+          <p className="lead">Looking for something different? Tell me your idea, even a rough one. I usually reply within a couple of hours.</p>
+          <WhatsAppLink className="button">Message me on WhatsApp</WhatsAppLink>
           <dl>
             <dt>Email</dt>
             <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
@@ -59,7 +62,7 @@ const Contact = () => {
           <label>What do you need?
             <textarea name="message" rows={5} value={form.message} onChange={set} required />
           </label>
-          <button className="button button-light" disabled={state === 'sending'}>
+          <button className="button button-quiet" disabled={state === 'sending'}>
             {state === 'sending' ? 'Sending…' : 'Send by email'}
           </button>
           <p role="status">
@@ -67,6 +70,7 @@ const Contact = () => {
             {state === 'failed' && `That didn’t send. Please use WhatsApp or email ${EMAIL}.`}
           </p>
         </form>
+      </div>
       </div>
     </section>
   );

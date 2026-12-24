@@ -1,32 +1,20 @@
-import { Drawer, Phone, Relay, Vault } from '@lucasmarkes/hairline/react';
 import { Link } from 'react-router-dom';
+import portrait from '../assets/portrait.webp';
+import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
 import GlassPortrait from '../components/GlassPortrait';
-import { ProjectPanel, ProjectRow } from '../components/ProjectPanel';
+import { ProjectRow, ProjectStack } from '../components/ProjectPanel';
+import Services from '../components/Services';
 import WhatsAppLink from '../components/WhatsAppLink';
 import usePageMeta from '../lib/usePageMeta';
 import { projects } from '../site';
 
-const services = [
-  {
-    Figure: Vault,
-    title: 'Payments and wallets',
-    text: 'Bank transfer, card and crypto, with a record behind every naira. In OyaCode, a refund happens by itself when a code never arrives.',
-  },
-  {
-    Figure: Drawer,
-    title: 'An admin you can run',
-    text: 'Change products, check payments and manage users without calling a developer each time.',
-  },
-  {
-    Figure: Phone,
-    title: 'Built for the phone first',
-    text: 'Big buttons, short steps and quick pages. The laptop version comes after, not before.',
-  },
-  {
-    Figure: Relay,
-    title: 'Your tools, connected',
-    text: 'WhatsApp, Telegram, email and your payment company, joined up so one action updates the rest.',
-  },
+const reasons = [
+  ['It looks old', 'People judge the business by the site. A modern look earns trust and keeps them reading.'],
+  ['It’s hard to use', 'If visitors can’t find the price or the button, they leave. I make the next step obvious.'],
+  ['It gets visits but no messages', 'The words, the layout and the buttons should all lead to one thing: people contacting you.'],
+  ['It breaks on phones', 'I design for the phone first, then the laptop.'],
+  ['It’s slow', 'Heavy pages cost your visitors data and patience. I keep them light.'],
+  ['The business has moved on', 'You’ve grown. Your site should show what you do now, not two years ago.'],
 ];
 
 const steps = [
@@ -69,62 +57,79 @@ const Home = () => {
         </ul>
       </section>
 
-      <section id="work" className="wrap section">
-        <h2>Products I’ve built</h2>
-        <div className="panels">
-          {featured.map((project) => <ProjectPanel key={project.slug} project={project} />)}
-        </div>
-        {rest.length > 0 && (
-          <ul className="rows">
-            {rest.map((project) => <ProjectRow key={project.slug} project={project} />)}
-          </ul>
-        )}
-      </section>
-
-      <section id="services" className="wrap section">
-        <h2>What you can hand to me</h2>
-        <div className="services">
-          {services.map((service) => (
-            <div key={service.title} className="service">
-              <service.Figure intensity={0.7} />
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-            </div>
-          ))}
+      <section id="work" className="wrap">
+        <div className="frame block">
+          <h2>Some of my featured projects</h2>
+          <ProjectStack projects={featured} />
+          {rest.length > 0 && (
+            <ul className="rows">
+              {rest.map((project) => <ProjectRow key={project.slug} project={project} />)}
+            </ul>
+          )}
         </div>
       </section>
 
-      <section id="story" className="story">
-        <div className="wrap story-grid">
-          <h2>One person, from first sketch to live site</h2>
-          <div className="story-text">
-            <p>
-              I’m Mubarak Oyewole, but call me Tobi. I studied Computer Science at Sokoto State
-              University, then spent 2023 to 2025 as a full-stack developer at Notzero Technology,
-              building interfaces in React and the servers behind them.
-            </p>
-            <p>
-              On the side I kept building my own things. JustHome came first, a place to search for
-              rentals and save the ones you like. Then the work got more serious. OyaCode is built to
-              hold people’s money, so every kobo has a record. HealthSeeker is built to hold medical
-              history, so each person sees only what their role allows.
-            </p>
-            <p>
-              That’s the care I bring to client work now that I freelance. I design as well as code, so
-              nothing gets lost between the two. Away from the keyboard,
-              it’s movies, anime and music.
-            </p>
+      <section id="story" className="wrap">
+        <div className="frame block story">
+          <h2>My story</h2>
+          <p>
+            <strong>I’m Tobi, a full-stack developer who designs as well as codes.</strong> I studied
+            Computer Science at Sokoto State University, then spent 2023 to 2025 at Notzero Technology,
+            building interfaces in React and the servers behind them.
+          </p>
+          <div className="photos">
+            <figure>
+              <img className="photo-me" src={portrait} alt="Illustrated portrait of Tobi" width="711" height="804" loading="lazy" />
+              <figcaption>Me, in Abuja</figcaption>
+            </figure>
+            <figure>
+              <img src="/projects/oyacode-phone.webp" alt="OyaCode wallet on a phone" width="780" height="1688" loading="lazy" />
+              <figcaption>OyaCode, 2026</figcaption>
+            </figure>
+          </div>
+          <p>
+            <strong>I’m always building.</strong> JustHome came first, a place to search for rentals and
+            save the ones you like. Then the work got more serious. OyaCode is built to hold people’s
+            money, so every kobo has a record. HealthSeeker is built to hold medical history, so each
+            person sees only what their role allows. That’s the care I bring to client work.
+          </p>
+          <p>Away from the keyboard, it’s movies, anime and music.</p>
+          <a className="button" href={resume} download>Download my résumé</a>
+        </div>
+      </section>
+
+      <section id="services" className="wrap">
+        <div className="frame block">
+          <h2>What can I do for you?</h2>
+          <Services />
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="frame block">
+          <h2>Get the website you want without the headache</h2>
+          <p className="lead block-lead">Does any of this sound like the site you have now?</p>
+          <dl className="reasons">
+            {reasons.map(([title, text]) => (
+              <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
+          <div className="actions">
+            <WhatsAppLink message="Hi Tobi, my website needs work. Can you take a look?">Let’s get started</WhatsAppLink>
+            <Link className="button button-quiet" to="/#how">How I work</Link>
           </div>
         </div>
       </section>
 
-      <section className="wrap section">
-        <h2>How we’d work together</h2>
-        <ol className="steps">
-          {steps.map(([title, text]) => (
-            <li key={title}><h3>{title}</h3><p>{text}</p></li>
-          ))}
-        </ol>
+      <section id="how" className="wrap">
+        <div className="frame block">
+          <h2>How we’d work together</h2>
+          <ol className="steps">
+            {steps.map(([title, text]) => (
+              <li key={title}><h3>{title}</h3><p>{text}</p></li>
+            ))}
+          </ol>
+        </div>
       </section>
     </>
   );
