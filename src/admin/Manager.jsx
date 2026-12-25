@@ -1,12 +1,12 @@
 import { AlertDialog } from '@astryxdesign/core/AlertDialog';
 import { Banner } from '@astryxdesign/core/Banner';
 import { Button } from '@astryxdesign/core/Button';
-import { ArrowDown, ArrowUp, ExternalLink, Maximize2, Minimize2, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Maximize2, Minimize2, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { emptyProject } from '../../shared/projects';
-import portrait from '../assets/portrait.webp';
 import api from './api';
 import ProjectForm from './ProjectForm';
+import uploadPictures from './uploadPictures';
 
 const greeting = () => {
   const hour = new Date().getHours();
@@ -14,14 +14,6 @@ const greeting = () => {
   return hour < 17 ? 'Good afternoon' : 'Good evening';
 };
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
-const TopBar = ({ onSignOut }) => (
-  <header className="bar">
-    <span className="bar-name"><img src={portrait} alt="" width="40" height="40" /> tobithedev</span>
-    <a href="/" target="_blank" rel="noopener">View site <ExternalLink size={16} aria-hidden /></a>
-    <button type="button" onClick={onSignOut}>Sign out</button>
-  </header>
-);
 
 const Tool = ({ label, icon, ...rest }) => (
   <button type="button" className="tool" aria-label={label} title={label} {...rest}>{icon}</button>
@@ -50,7 +42,7 @@ const Item = ({ project, cover, isFirst, isLast, busy, onEdit, onMove, onResize,
   </li>
 );
 
-const Manager = ({ onSignedOut }) => {
+const Manager = ({ bar }) => {
   const [saved, setSaved] = useState(null); // what the back end holds: { projects, version }
   const [projects, setProjects] = useState([]);
   const [pictures, setPictures] = useState({}); // pictures added in this visit, by path
@@ -69,15 +61,11 @@ const Manager = ({ onSignedOut }) => {
 
   const publish = async (next, result) => {
     const used = new Set(next.flatMap((p) => [p.cover, ...p.gallery]));
-    const uploads = Object.values(pictures).filter((p) => !p.uploaded && used.has(p.path));
     setBusy(true);
     setProblem('');
     setDone(null);
     try {
-      for (const { path, blob } of uploads) {
-        await api(`pictures?path=${encodeURIComponent(path)}`, 'PUT', blob);
-        setPictures((all) => ({ ...all, [path]: { ...all[path], uploaded: true } }));
-      }
+      await uploadPictures(pictures, setPictures, (path) => used.has(path));
       const data = await api('projects', 'PUT', { projects: next, version: saved.version });
       setSaved(data);
       setProjects(data.projects);
@@ -88,15 +76,6 @@ const Manager = ({ onSignedOut }) => {
       return false;
     } finally {
       setBusy(false);
-    }
-  };
-
-  const signOut = async () => {
-    try {
-      await api('session', 'DELETE');
-      onSignedOut();
-    } catch (error) {
-      setProblem(error.message);
     }
   };
 
@@ -179,7 +158,7 @@ const Manager = ({ onSignedOut }) => {
 
   return (
     <>
-      <TopBar onSignOut={signOut} />
+      {bar}
       <main className="desk">
         <div className="desk-head">
           <div>

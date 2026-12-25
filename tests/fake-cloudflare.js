@@ -10,6 +10,7 @@ export function fakeCloudflare({ SITE_HOST = 'tobithedev.vercel.app' } = {}) {
   const prepare = (sql, values = []) => ({
     bind: (...next) => prepare(sql, next),
     first: async () => sqlite.prepare(sql).get(...values) ?? null,
+    all: async () => ({ results: sqlite.prepare(sql).all(...values) }),
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...values).changes) } }),
   });
   const pictures = new Map();

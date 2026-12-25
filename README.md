@@ -8,6 +8,8 @@ Built with React, Vite and plain CSS. Line drawings by [Hairline](https://github
 
 Open `/admin` on the site, sign in, fill in the form and press **Publish project**. It shows on the site straight away.
 
+The **Blog** tab works the same way. Save a post as a draft, or press **Publish post**. Cloudflare sends each post to visitors and search engines as a complete page with its own title, description and address (`worker/pages.js`), and adds it to `/sitemap.xml`.
+
 ### How it works
 
 The site is on Vercel. Its back end is a Cloudflare Worker (`worker/`), with projects in a D1 database and pictures in KV storage, both on the free plan. `vercel.json` passes `/api/*`, `/sitemap.xml` and uploaded pictures to it. If Cloudflare cannot be reached, the site shows the copy in `content/projects.json`.

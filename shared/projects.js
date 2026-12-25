@@ -6,7 +6,7 @@ const LIMITS = {
   title: 80, tagline: 140, year: 12, link: 300, cover: 200,
   problem: 2000, built: 3000, journey: 8000, outcome: 1000,
 };
-export const IMAGE_PATH = /^\/projects\/[a-z0-9-]+\.(webp|jpg)$/;
+export const IMAGE_PATH = /^\/(?:projects|blog)\/[a-z0-9-]+\.(webp|jpg)$/;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COLOR = /^#[0-9a-f]{6}$/i;
 

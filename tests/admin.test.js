@@ -112,7 +112,7 @@ test('writes from another website are refused', async () => {
 
 test('publishing shows on the public site at once, and keeps the older version', async () => {
   const { env, cookie } = await ready();
-  assert.deepEqual(await (await call(env, 'GET', '/api/projects')).json(), { projects: content, version: 0 });
+  assert.deepEqual(await (await call(env, 'GET', '/api/projects')).json(), { projects: content, version: 0, posts: [] });
   const path = '/projects/new-one-1.webp';
   assert.equal((await call(env, 'PUT', `/api/admin/pictures?path=${path}`, { cookie, body: webp })).status, 200);
   const added = { ...content[0], slug: 'new-one', title: 'New one', cover: path };
@@ -140,4 +140,61 @@ test('files that are not pictures, or sit outside the folder, are refused', asyn
   }
   assert.equal(env.pictures.size, 0);
   assert.equal((await call(env, 'GET', '/projects/missing.webp')).status, 404);
+});
+
+const post = { title: 'A <b>first</b> post', slug: 'a-first-post', description: 'What it is about', body: '# Hello\n\n<script>alert(1)</script>\n\n[bad](javascript:alert(1)) and [good](https://a.test)\n\n![A shop](/blog/shop-1.webp)', cover: '', project: 'oyacode', draft: true };
+const shell = '<head><!--page--><title>Home</title><!--/page--></head><body><div id="root"></div></body>';
+
+test('a post stays hidden as a draft, then shows everywhere once published', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(shell));
+  const { env, cookie } = await ready();
+  const put = (version, change = {}) => call(env, 'PUT', '/api/admin/posts', { cookie, body: { version, post: { ...post, ...change } } });
+  assert.equal((await put()).status, 200);
+  for (const path of ['/api/posts/a-first-post', '/blog/a-first-post']) assert.equal((await call(env, 'GET', path)).status, 404);
+  assert.deepEqual((await (await call(env, 'GET', '/api/projects')).json()).posts, []);
+  assert.doesNotMatch(await (await call(env, 'GET', '/sitemap.xml')).text(), /a-first-post/);
+
+  assert.equal((await put(1, { draft: false })).status, 200);
+  const [listed] = (await (await call(env, 'GET', '/api/projects')).json()).posts;
+  assert.equal(listed.slug, 'a-first-post');
+  assert.equal(listed.body, undefined);
+  assert.match(await (await call(env, 'GET', '/sitemap.xml')).text(), /blog\/a-first-post<\/loc><lastmod>/);
+
+  const page = await call(env, 'GET', '/blog/a-first-post');
+  const html = await page.text();
+  assert.equal(page.status, 200);
+  assert.match(html, /<title>A &lt;b&gt;first&lt;\/b&gt; post \| tobithedev<\/title>/);
+  assert.match(html, /rel="canonical" href="https:\/\/tobithedev\.vercel\.app\/blog\/a-first-post"/);
+  assert.match(html, /"@type":"BlogPosting"/);
+  assert.match(html, /<h2>Hello<\/h2>/);
+  assert.match(html, /<img src="\/blog\/shop-1\.webp" alt="A shop"/);
+  assert.doesNotMatch(html, /<script>alert|javascript:|<title>Home/);
+
+  const first = listed.published;
+  assert.equal((await put(2, { draft: false, title: 'Changed' })).status, 200);
+  assert.equal((await (await call(env, 'GET', '/api/posts/a-first-post')).json()).post.published, first);
+  assert.equal((await put(2, { draft: false })).status, 409);
+  assert.equal((await put()).status, 409);
+  await call(env, 'DELETE', '/api/admin/posts?slug=a-first-post', { cookie });
+  assert.equal((await call(env, 'GET', '/blog/a-first-post')).status, 404);
+});
+
+test('posts are private to the owner, and unfinished ones cannot be published', async () => {
+  const { env, cookie } = await ready();
+  for (const [method, path] of [['GET', 'posts'], ['PUT', 'posts'], ['DELETE', 'posts?slug=x']]) {
+    assert.equal((await call(env, method, `/api/admin/${path}`, { body: method === 'PUT' ? { post } : undefined })).status, 401);
+  }
+  for (const change of [{ title: '' }, { slug: '../x' }, { cover: 'https://a.test/x.webp' }, { draft: false, body: '' }, { draft: false, description: '' }, { draft: false, body: '![Describe this picture](/blog/a.webp)' }]) {
+    assert.equal((await call(env, 'PUT', '/api/admin/posts', { cookie, body: { post: { ...post, ...change } } })).status, 400);
+  }
+});
+
+test('each project page gives search engines its own title and address', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(shell));
+  const env = fakeCloudflare();
+  const html = await (await call(env, 'GET', '/projects/oyacode')).text();
+  assert.match(html, /<title>OyaCode: /);
+  assert.match(html, /canonical" href="https:\/\/tobithedev\.vercel\.app\/projects\/oyacode"/);
+  for (const path of ['/projects', '/tools', '/blog', '/blog/']) assert.equal((await call(env, 'GET', path)).status, 200);
+  assert.equal((await call(env, 'GET', '/projects/nothing')).status, 404);
 });

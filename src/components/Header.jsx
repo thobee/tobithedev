@@ -7,6 +7,7 @@ const links = [
   ['Work', '/projects', 'work'],
   ['Services', '/#services', 'services'],
   ['Story', '/#story', 'story'],
+  ['Blog', '/blog'],
   ['Tools', '/tools'],
 ];
 
@@ -61,7 +62,7 @@ const Header = () => {
             <Link
               key={label}
               to={to}
-              className={label === 'Services' ? 'nav-wide' : undefined}
+              className={{ Services: 'nav-wide', Story: 'nav-mid' }[label]}
               aria-current={i === here ? (pathname === '/' ? 'true' : 'page') : undefined}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setPointed(i)}
             >

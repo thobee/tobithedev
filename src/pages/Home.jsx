@@ -5,6 +5,7 @@ import tobi from '../assets/tobi.webp';
 import resume from '../assets/MUBARAK OYEWOLE_Full Stack Engineer.pdf';
 import Checklist from '../components/Checklist';
 import Hero from '../components/Hero';
+import PostList from '../components/PostList';
 import { ProjectList, ProjectStack } from '../components/ProjectPanel';
 import Process from '../components/Process';
 import Services from '../components/Services';
@@ -22,7 +23,7 @@ const years = [
 ];
 
 const Home = () => {
-  const { projects } = useProjects();
+  const { projects, posts } = useProjects();
   usePageMeta(
     'Tobi Oyewole, freelance full-stack developer in Abuja | tobithedev',
     'Freelance full-stack developer in Abuja, Nigeria. I build web apps with payments, logins and an admin you can run yourself. See OyaCode, HealthSeeker, VMC and more.',
@@ -96,6 +97,14 @@ const Home = () => {
           <Link to="/tools">See all my tools</Link>
         </div>
       </section>
+
+      {posts.length > 0 && (
+        <section className="wrap section home-blog">
+          <h2>Notes from the work</h2>
+          <PostList posts={posts.slice(0, 3)} heading="h3" />
+          <Link className="button button-quiet" to="/blog">Read all posts</Link>
+        </section>
+      )}
 
       <section className="wrap"><Checklist /></section>
     </>

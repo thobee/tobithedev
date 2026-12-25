@@ -1,9 +1,11 @@
 import firstProjects from '../content/projects.json' with { type: 'json' };
 import { checkProjects, IMAGE_PATH } from '../shared/projects.js';
 import { clearedCookie, endSession, isSameOrigin, isSignedIn, passwordSalt, setPassword, signIn } from './auth.js';
+import { pageFor, render } from './pages.js';
+import { allPosts, publishedPost, publishedPosts, removePost, savePost } from './posts.js';
 
-// The back end for the portfolio, on Cloudflare. Projects live in D1 (env.DB) and pictures in KV (env.PICTURES).
-// The site sends it /api/*, /sitemap.xml and any project picture it does not hold itself. See vercel.json.
+// The back end for the portfolio, on Cloudflare. Projects and posts live in D1 (env.DB) and pictures in KV (env.PICTURES).
+// The site sends it /api/*, /sitemap.xml, /projects/*, /blog/* and /tools, except files it holds itself. See vercel.json.
 
 const MAX_IMAGE = 1_500_000;
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg' };
@@ -20,13 +22,30 @@ async function readProjects(db) {
 }
 
 async function sitemap(env) {
-  const { projects } = await readProjects(env.DB);
-  const urls = ['/', '/projects', '/tools', ...projects.map((p) => `/projects/${p.slug}`)]
-    .map((path) => `  <url><loc>https://${env.SITE_HOST}${path}</loc></url>`);
+  const [{ projects }, posts] = await Promise.all([readProjects(env.DB), publishedPosts(env.DB)]);
+  const urls = [
+    ...['/', '/projects', '/tools', '/blog', ...projects.map((p) => `/projects/${p.slug}`)].map((path) => [path]),
+    ...posts.map((p) => [`/blog/${p.slug}`, p.updated]),
+  ].map(([path, changed]) => `  <url><loc>https://${env.SITE_HOST}${path}</loc>${changed ? `<lastmod>${changed}</lastmod>` : ''}</url>`);
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
     { headers: { 'content-type': 'application/xml' } },
   );
+}
+
+/** A page of the site, ready for search engines. */
+async function page(path, env) {
+  const [, section, slug] = path.split('/');
+  if (section === 'blog') {
+    if (!slug) return render(pageFor.blog(await publishedPosts(env.DB)), env);
+    const post = await publishedPost(env.DB, slug);
+    return render(post ? pageFor.post(post) : pageFor.missing(path), env);
+  }
+  if (section === 'tools') return render(pageFor.tools, env);
+  const { projects } = await readProjects(env.DB);
+  if (!slug) return render(pageFor.projects(projects), env);
+  const project = projects.find((p) => p.slug === slug);
+  return render(project ? pageFor.project(project) : pageFor.missing(path), env);
 }
 
 async function picture(path, env) {
@@ -92,6 +111,15 @@ async function admin(request, env, url) {
   if (!(await isSignedIn(request, env.DB))) return reply(401, { error: 'You were signed out. Reload this page and sign in again.' });
   if (route === 'GET projects') return reply(200, await readProjects(env.DB));
   if (route === 'PUT projects') return publish(request, env);
+  if (route === 'GET posts') return reply(200, { posts: await allPosts(env.DB) });
+  if (route === 'PUT posts') {
+    const result = await savePost(env.DB, await body(request));
+    return result.post ? reply(200, result) : fail(result);
+  }
+  if (route === 'DELETE posts') {
+    await removePost(env.DB, url.searchParams.get('slug'));
+    return reply(200, {});
+  }
   if (route === 'PUT pictures') return savePicture(request, env, url);
   return reply(404, { error: 'Not found.' });
 }
@@ -102,8 +130,16 @@ export default {
     try {
       if (url.pathname.startsWith('/api/admin/')) return await admin(request, env, url);
       if (request.method !== 'GET' && request.method !== 'HEAD') return reply(405, { error: 'Not allowed.' });
-      if (url.pathname === '/api/projects') return reply(200, await readProjects(env.DB));
+      if (url.pathname === '/api/projects') {
+        const [list, posts] = await Promise.all([readProjects(env.DB), publishedPosts(env.DB)]);
+        return reply(200, { ...list, posts });
+      }
+      if (url.pathname.startsWith('/api/posts/')) {
+        const post = await publishedPost(env.DB, url.pathname.slice('/api/posts/'.length));
+        return post ? reply(200, { post }) : reply(404, { error: 'Not found.' });
+      }
       if (url.pathname === '/sitemap.xml') return await sitemap(env);
+      if (/^\/(tools|(projects|blog)(\/[^/.]+)?)\/?$/.test(url.pathname)) return await page(url.pathname.replace(/\/$/, ''), env);
       return await picture(url.pathname, env);
     } catch (error) {
       console.error(error);

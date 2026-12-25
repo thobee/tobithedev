@@ -4,8 +4,10 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Graffiti from './components/Graffiti';
 import Header from './components/Header';
+import Blog from './pages/Blog';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
+import Post from './pages/Post';
 import Project from './pages/Project';
 import Projects from './pages/Projects';
 import Tools from './pages/Tools';
@@ -43,6 +45,8 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<Project />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<Post />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/skills" element={<Navigate to="/tools" replace />} />
           <Route path="*" element={<NotFound />} />

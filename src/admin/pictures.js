@@ -3,7 +3,7 @@ const MAX_SIDE = 1600;
 const toBlob = (canvas, type) => new Promise((resolve) => canvas.toBlob(resolve, type, 0.82));
 
 /** Shrinks a picture in the browser, so a big phone screenshot still uploads fast and loads fast. */
-export async function preparePicture(file, name) {
+export async function preparePicture(file, name, folder = 'projects') {
   let bitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -28,7 +28,7 @@ export async function preparePicture(file, name) {
   }
   const id = crypto.randomUUID().slice(0, 8);
   return {
-    path: `/projects/${name || 'project'}-${id}.${extension}`,
+    path: `/${folder}/${name || 'picture'}-${id}.${extension}`,
     blob,
     preview: URL.createObjectURL(blob),
   };
