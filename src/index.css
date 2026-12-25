@@ -639,8 +639,19 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .post-card :is(h2, h3) { max-width: 18ch; font-size: clamp(1.75rem, 3.2vw, 2.625rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.02; }
 .posts li:first-child:nth-last-child(odd) :is(h2, h3) { font-size: clamp(2.25rem, 6vw, 5rem); }
 .post-card > p:not(.post-facts) { max-width: 38rem; font-size: 1.125rem; line-height: 1.45; }
+.posts li:nth-child(n) .post-card.has-cover { grid-template-rows: auto auto 1fr auto; padding: 0 0 clamp(1.5rem, 2.5vw, 2rem); overflow: hidden; background: var(--paper-deep); }
+.post-card > img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.has-cover > :not(img) { margin-inline: clamp(1.5rem, 2.5vw, 2rem); }
+.has-cover > img + * { margin-top: 0.5rem; }
 .post-card:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .post-facts { font-weight: 550; }
+@media (min-width: 52.01rem) {
+  .posts li:first-child:nth-last-child(odd) .post-card.has-cover { grid-template: auto 1fr auto / 1.35fr 1fr; padding: 0; column-gap: 0; }
+  .posts li:first-child:nth-last-child(odd) .has-cover > img { grid-row: 1 / -1; min-height: 100%; }
+  .posts li:first-child:nth-last-child(odd) .has-cover > :not(img) { grid-column: 2; }
+  .posts li:first-child:nth-last-child(odd) .has-cover > :is(h2, h3) { margin-top: 2rem; font-size: clamp(2rem, 3.6vw, 3.25rem); }
+  .posts li:first-child:nth-last-child(odd) .has-cover > .post-facts { margin-bottom: 2rem; }
+}
 .home-blog .button { margin-top: 1.5rem; }
 .post-top { padding-top: clamp(1.5rem, 4vw, 3rem); }
 .post-top > :not(img) { max-width: 46rem; margin-inline: auto; }

@@ -41,7 +41,8 @@ const facts = (post) => `<p class="post-facts"><time datetime="${post.published}
 const postBody = (post) => `<article class="post"><header class="wrap post-top"><a class="post-back" href="/blog">All posts</a><h1>${e(post.title)}</h1><p class="lead">${e(post.description)}</p>${facts(post)}${
   post.cover ? `<img src="${e(post.cover)}" alt="" width="1600" height="1000">` : ''}</header><div class="wrap prose">${post.html}</div></article>`;
 const listBody = (posts) => `<div class="wrap section page-top"><h1>${BLOG.heading}</h1><p class="lead">${BLOG.lead}</p><ul class="posts">${
-  posts.map((post) => `<li><a class="post-card" href="/blog/${post.slug}"><h2>${e(post.title)}</h2><p>${e(post.description)}</p>${facts(post)}</a></li>`).join('')}</ul></div>`;
+  posts.map((post) => `<li><a class="post-card${post.cover ? ' has-cover' : ''}" href="/blog/${post.slug}">${
+    post.cover ? `<img src="${e(post.cover)}" alt="" width="1600" height="900">` : ''}<h2>${e(post.title)}</h2><p>${e(post.description)}</p>${facts(post)}</a></li>`).join('')}</ul></div>`;
 
 export const pageFor = {
   tools: {

@@ -11,7 +11,8 @@ const PostList = ({ posts, heading = 'h2' }) => {
   <ul className="posts">
     {posts.map((post) => (
       <li key={post.slug}>
-        <Link className="post-card" to={`/blog/${post.slug}`}>
+        <Link className={post.cover ? 'post-card has-cover' : 'post-card'} to={`/blog/${post.slug}`}>
+          {post.cover && <img src={post.cover} alt="" width="1600" height="900" loading="lazy" />}
           <Heading>{post.title}</Heading>
           <p>{post.description}</p>
           <PostFacts post={post} />
