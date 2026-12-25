@@ -1,5 +1,5 @@
 import { BLOG, readableDate } from '../shared/blog.js';
-import { escapeHtml as e } from '../shared/posts.js';
+import { escapeHtml as e } from '../shared/markdown.js';
 
 // Search engines and link previews read a page before any of its code runs. So the pages that should be found are
 // sent with their own title, description and address, and blog pages with all their words. React then takes over.

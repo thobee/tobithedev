@@ -24,7 +24,7 @@ const Article = ({ post }) => {
         <PostFacts post={post} />
         {post.cover && <img src={post.cover} alt="" width="1600" height="1000" />}
       </header>
-      {/* Made by shared/posts.js, which turns any typed HTML into plain text. */}
+      {/* Made by shared/markdown.js, which turns any typed HTML into plain text. */}
       <div className="wrap prose" dangerouslySetInnerHTML={{ __html: post.html }} />
       <div className="wrap">
         <aside className="post-offer">

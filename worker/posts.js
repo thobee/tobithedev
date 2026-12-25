@@ -1,4 +1,5 @@
-import { checkPost, minutesFor, toHtml } from '../shared/posts.js';
+import { toHtml } from '../shared/markdown.js';
+import { checkPost, minutesFor } from '../shared/posts.js';
 
 const read = (row) => ({ ...JSON.parse(row.post), published: row.published, updated: row.updated, version: row.version });
 

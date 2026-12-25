@@ -55,19 +55,20 @@
   {
     "slug": "vmc",
     "title": "VMC",
-    "tagline": "A movie community's members' site, with paid plans and its own admin",
+    "tagline": "Movies, series and anime in one place, sent to your Telegram",
     "status": "Live",
     "year": "2026",
     "link": "",
     "color": "#34d399",
-    "cover": "/projects/vmc-admin.webp",
+    "cover": "/projects/vmc-home.webp",
     "gallery": [
-      "/projects/vmc-support.webp"
+      "/projects/vmc-browse.webp",
+      "/projects/vmc-phone.webp"
     ],
     "featured": true,
-    "problem": "A paid community needs to know who has paid, whose plan has run out and who should still get in. VMC does that checking itself, so nobody has to go through receipts by hand.",
-    "built": "Accounts and paid plans, with access that opens on payment and ends on the expiry date.\nAn admin for the catalogue, payments, members and support, protected by a second login code.\nA Telegram bot that publishes updates from a chat, without opening the admin.\nA nightly report with visitors, sign-ups and revenue compared with the day before.\nA blog and a support desk.",
-    "journey": "VMC is the one that went live, so the work moved from features to keeping it steady: sharing database connections, limiting repeated login attempts, and caching the catalogue while payment checks stay live.\n\nPublishing had to be quick from a phone. So I built a Telegram bot that asks a few questions with buttons, publishes the update and prepares the WhatsApp post.\n\nThen came the numbers. The site counts its own visits, and the bot sends a report every night, so the day's sign-ups and revenue arrive without opening a dashboard.",
+    "problem": "Finding something to watch often means ads, pop-ups and links that go nowhere. VMC puts movies, series and anime in one clean catalogue, shows whether each title is Free or Premium before you tap, and sends it to a place people already use every day: Telegram.",
+    "built": "A home page that helps you choose: featured titles, new episodes this week and a top 10.\nPick a title, tap Download, and the VMC bot sends it to your Telegram chat.\nSearch, genres, ratings and a page for every movie, season and episode.\nPremium plans you pay for once. They start right after payment and never renew by themselves.\nAn Updates bell for new titles, and requests for the ones that aren’t there yet.\nA site that installs on your phone like an app.\nAn admin and a Telegram bot, so the owner can add titles and see sign-ups and revenue from a phone.",
+    "journey": "VMC is made to be used on a phone, so I designed for the thumb first: a menu at the bottom, big posters, and one clear button on each title.\n\nTelegram had to feel like part of the site, not a detour. The first time, you tap Start in the bot. After that, every title you pick arrives in the same chat, and a series can come one episode at a time or as a whole season.\n\nThen I worked on keeping it fast. The catalogue is cached so pages open quickly, while payments and access are always checked live, so a plan opens the moment it’s paid for and ends on the right day.",
     "outcome": "Live since November 2026, with paid memberships.",
     "stack": [
       "Next.js",

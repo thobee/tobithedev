@@ -1,7 +1,6 @@
-import { Marked } from 'marked';
 import { IMAGE_PATH } from './projects.js';
 
-// Rules for a blog post, and how its text becomes a page. Used by the admin page and the server.
+// Rules for a blog post. Used by the admin page and the server.
 
 const LIMITS = { title: 110, description: 200, cover: 200, body: 40000, project: 60 };
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -32,21 +31,4 @@ export function checkPost(input) {
   return { post, errors };
 }
 
-export const escapeHtml = (text) =>
-  String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const safeAddress = (href) => (/^(https?:\/\/|mailto:|\/(?!\/)|#)/i.test(href) ? escapeHtml(href) : '#');
-
-const markdown = new Marked({
-  renderer: {
-    html: ({ text }) => escapeHtml(text), // Typed HTML shows as text, so a post can never run code.
-    heading({ tokens, depth }) {
-      const level = Math.min(Math.max(depth, 2), 4); // The title is the page's only h1.
-      return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
-    },
-    link({ href, tokens }) { return `<a href="${safeAddress(href)}">${this.parser.parseInline(tokens)}</a>`; },
-    image: ({ href, text }) => `<img src="${safeAddress(href)}" alt="${escapeHtml(text)}" loading="lazy">`,
-  },
-});
-
-export const toHtml = (body) => markdown.parse(body);
 export const minutesFor = (body) => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220));
