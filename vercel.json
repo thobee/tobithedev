@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://tobithedev.oyestobi.workers.dev/api/:path*" },
+    { "source": "/sitemap.xml", "destination": "https://tobithedev.oyestobi.workers.dev/sitemap.xml" },
+    { "source": "/projects/:file([a-z0-9-]+\\.(?:webp|jpg))", "destination": "https://tobithedev.oyestobi.workers.dev/projects/:file" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
