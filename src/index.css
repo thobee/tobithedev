@@ -1,5 +1,6 @@
 /* White, ink and one tan from Tobi's portrait. Strong colour is left to the project panels.
    Everything sits in a layer so the admin page's own styles can win there. */
+@layer reset, site, astryx-base, astryx-theme;
 @layer site {
 :root {
   color-scheme: light;
