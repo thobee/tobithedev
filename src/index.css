@@ -78,7 +78,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 @media (max-width: 23.4rem) { .header .nav-mid { display: none; } }
 .brand { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; }
 .brand img { flex: none; width: 34px; }
-@media (max-width: 34rem) {
+@media (max-width: 38rem) {
   .brand { font-size: 0; gap: 0; }
   .header .button { width: 2.75rem; padding: 0; }
   .header .button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
